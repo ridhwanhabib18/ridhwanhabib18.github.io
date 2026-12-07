@@ -13,6 +13,7 @@ const ROUTES = [
   '/work/schomans/',
   '/work/coffee-roasto/',
   '/work/linewise/',
+  '/work/ordermans/',
   '/work/production-planning-scheduling/',
   '/work/paperless-invoice-approval/',
   '/work/part-approval-certification/',
@@ -29,6 +30,7 @@ const ROUTES = [
   '/id/work/schomans/',
   '/id/work/coffee-roasto/',
   '/id/work/linewise/',
+  '/id/work/ordermans/',
   '/id/experience/',
   '/id/about/',
   '/id/resume/',
@@ -77,6 +79,7 @@ for (const theme of ['dark', 'light'] as const) {
 }
 
 test('the Content Security Policy blocks nothing the site needs', async ({ page }) => {
+  test.setTimeout(240_000); // visits every route in turn, so the time grows with the number of pages
   const problems: string[] = [];
   page.on('console', (m) => {
     if (/Content Security Policy|Refused to (load|execute|apply|connect)/i.test(m.text())) problems.push(m.text().slice(0, 160));

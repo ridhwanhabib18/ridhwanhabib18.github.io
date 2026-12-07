@@ -95,13 +95,14 @@
   location: "Yogyakarta, Indonesia",
   dates: dates-helper(start-date: "Oct 2019", end-date: "Feb 2022"),
 )
-- Robot electronics and PCB design, C++ firmware (STM32, PID), OpenCV and ROS; competed twice in the KRI robot contest
+- Robot electronics and PCBs, C++ firmware (STM32, PID), OpenCV, ROS; two-time KRI contest participant
 
 == Personal Projects
 
-- *SchoMans, School Management System (2026):* architect and author (assisted by Claude) of a 6-role school platform: real-time QR attendance (SignalR), grading, admissions, approvals, PDF report cards and AI features with human review (.NET 10, SQL Server, Keycloak, React 19); end-to-end tests; demo at #link("https://ridhwanhabib18.github.io/work/schomans/")[ridhwanhabib18.github.io/work/schomans]
+- *SchoMans, School Management System (2026):* architect and author (assisted by Claude) of a 6-role school platform: real-time QR attendance (SignalR), grading, admissions, approvals, PDF report cards and AI with human review (.NET 10, SQL Server, Keycloak, React 19); tests; demo at #link("https://ridhwanhabib18.github.io/work/schomans/")[ridhwanhabib18.github.io/work/schomans]
 - *Coffee Roasto, Coffee Roaster Monitoring and Control (2026):* author of the Windows app and Arduino firmware of my thesis system, rewritten on .NET 10: automatic coffee roasting with a PID controller that follows an Excel profile (WPF, Arduino); 32 unit tests; demo at #link("https://ridhwanhabib18.github.io/work/coffee-roasto/")[ridhwanhabib18.github.io/work/coffee-roasto]
 - *LineWise, Operations and Quality Management (2026):* architect and author (assisted by Claude) of a 7-role plant platform (Angular, .NET 10, PostgreSQL); demo at #link("https://ridhwanhabib18.github.io/work/linewise/")[ridhwanhabib18.github.io/work/linewise]
+- *OrderMans, Order Management for Cafés (2026):* architect and author (assisted by Claude) of an order platform with offline-first POS (.NET 10, PostgreSQL, React); docs at #link("https://ridhwanhabib18.github.io/work/ordermans/")[ridhwanhabib18.github.io/work/ordermans]
 
 == Education
 
@@ -116,9 +117,9 @@
 
 == Technical Skills
 
-- *Programming Languages & Backend:* C\#, Python, ASP.NET Core (MVC, Web API, Minimal API), ASP.NET MVC 5, .NET Framework, .NET 10, Entity Framework Core, Dapper, T-SQL, SQL Server, PostgreSQL, Npgsql, FluentValidation, OpenAPI, QuestPDF, ClosedXML, PdfPig, Serilog, Seq
-- *Frontend Development:* React, Angular, Angular Material, RxJS, TypeScript, JavaScript, Vite, React Router, TanStack Query, Zustand, Tailwind CSS, shadcn/ui, Recharts, react-i18next, oidc-client-ts, Axios, orval, Razor, HTML, CSS, Bootstrap, jQuery, AJAX
-- *Cloud Platforms & Integration:* AWS (S3, EC2, RDS, ECS, Lambda, Bedrock, Textract), Keycloak (OIDC/JWT, PKCE), MinIO, SeaweedFS, Cloudflare R2, SignalR, Quartz.NET, Hangfire, Claude API, Ollama
+- *Programming Languages & Backend:* C\#, Python, ASP.NET Core (MVC, Web API, Minimal API), ASP.NET MVC 5, .NET Framework, .NET 10, Entity Framework Core, Dapper, T-SQL, SQL Server, PostgreSQL, Npgsql, FluentValidation, OpenAPI, QuestPDF, ClosedXML, PdfPig, MailKit, Serilog, Seq
+- *Frontend Development:* React, Angular, Angular Material, RxJS, TypeScript, JavaScript, Vite, React Router, TanStack Query, Zustand, Tailwind CSS, shadcn/ui, Recharts, PWA, Dexie (IndexedDB), react-i18next, oidc-client-ts, Axios, orval, Razor, HTML, CSS, Bootstrap, jQuery, AJAX
+- *Cloud Platforms & Integration:* AWS (S3, EC2, RDS, ECS, Lambda, Bedrock, Textract), Keycloak (OIDC/JWT, PKCE), MinIO, SeaweedFS, Cloudflare R2, Midtrans, SignalR, Quartz.NET, Hangfire, Claude API, Ollama
 - *Software Architecture & Delivery:* System design, N-layered Architecture, Clean Architecture, Vertical Slice Architecture, REST APIs, SDLC, Agile, Waterfall, Requirements Gathering, Business Case and ROI, PRDs, ADRs, UAT
 - *DevOps & Quality Assurance:* Git, GitHub Actions (CI/CD), GitVersion, IIS, Docker, Docker Compose, Caddy, Linux, xUnit, Testcontainers, Vitest, Playwright, integration testing, code review
 - *Desktop Applications & Reporting:* WinForms, ClickOnce, WPF (MVVM, WPF-UI, CommunityToolkit.Mvvm), ScottPlot, ExcelDataReader, Telerik Reporting, SQL Server Reporting Services, Robotic Process Automation (RPA)

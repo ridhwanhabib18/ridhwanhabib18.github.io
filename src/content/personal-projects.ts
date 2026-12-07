@@ -776,6 +776,283 @@ export const personalProjects: PersonalProject[] = [
     ],
     links: [],
   },
+  {
+    slug: 'ordermans',
+    title: { en: 'OrderMans: Order Management System for Cafés and Restaurants', id: 'OrderMans: Sistem Manajemen Pesanan untuk Kafe dan Restoran' },
+    summary: {
+      en: 'Orders from the cashier, table QR codes and simulated delivery apps flow into one pipeline that reaches the kitchen, payments, cash shifts, stock and reports. The point of sale keeps selling when the internet drops and syncs afterwards. A portfolio project on a fictional brand, with an ASP.NET Core API on PostgreSQL and a React PWA.',
+      id: 'Pesanan dari kasir, QR meja, dan aplikasi pesan-antar simulasi mengalir ke satu alur yang sampai ke dapur, pembayaran, shift kas, stok, dan laporan. Kasir tetap bisa berjualan saat internet putus dan menyinkronkan setelahnya. Proyek portofolio dengan merek fiktif, dengan API ASP.NET Core di atas PostgreSQL dan PWA React.',
+    },
+    state: 'done',
+    status: {
+      en: 'Version 1 (phases 1 to 8) and version 2 (waves 9 to 12) are built and tested. No live demo is deployed yet, and the delivery apps, WhatsApp and the AI summary are simulators or templates. Demo by Muhammad Ridhwan Habib Abdillah, on fictional data.',
+      id: 'Versi 1 (fase 1 sampai 8) dan versi 2 (gelombang 9 sampai 12) sudah dibangun dan diuji. Belum ada demo langsung yang di-deploy, dan aplikasi pesan-antar, WhatsApp, serta ringkasan AI berupa simulator atau template. Demo oleh Muhammad Ridhwan Habib Abdillah, dengan data fiktif.',
+    },
+    role: { en: 'System Architect, System Design and Author (Muhammad Ridhwan Habib Abdillah), assisted by Claude', id: 'Arsitek Sistem, Desain Sistem, dan Penulis (Muhammad Ridhwan Habib Abdillah), dibantu Claude' },
+    year: '2026',
+    tags: ['aspnet', 'react', 'realtime'],
+    cardStack: ['ASP.NET Core', 'React', 'PostgreSQL', 'SignalR', 'Keycloak'],
+    overview: {
+      en: [
+        'In a small café, orders arrive through many doors and are written down separately: an order pad, a point of sale, a tablet from each delivery app and a chat. Orders get lost at the peak, the kitchen does not know what comes first, stock drifts away from sales, cash is hard to reconcile and the reports are ready only after closing. OrderMans puts the doors into one flow that reaches the kitchen, the payment, the stock and the reports.',
+        'It is built for cafés and casual restaurants with one to three outlets, with five kinds of users: Owner, Manager, Cashier, Kitchen and Guest. The API is a Clean Architecture monolith on .NET 10. The point of sale keeps selling offline and sends every write later through an idempotent queue, and the server stays the source of truth. It runs on a fictional demo brand with two outlets.',
+      ],
+      id: [
+        'Di kafe kecil, pesanan datang lewat banyak pintu dan dicatat terpisah: buku catatan, kasir, satu tablet untuk tiap aplikasi pesan-antar, dan chat. Pesanan hilang saat ramai, dapur tidak tahu mana yang lebih dulu, stok menyimpang dari penjualan, kas sulit direkonsiliasi, dan laporan baru siap setelah tutup. OrderMans menyatukan semua pintu itu ke satu alur yang sampai ke dapur, pembayaran, stok, dan laporan.',
+        'Sistem ini dibuat untuk kafe dan restoran kasual dengan satu sampai tiga outlet, dengan lima jenis pengguna: Owner, Manager, Cashier, Kitchen, dan Guest. API-nya adalah monolit Clean Architecture di .NET 10. Kasir tetap berjualan saat offline dan mengirim setiap penulisan nanti lewat antrean idempoten, dan server tetap menjadi sumber kebenaran. Sistem berjalan pada merek demo fiktif dengan dua outlet.',
+      ],
+    },
+    roles: [
+      { name: { en: 'Owner', id: 'Owner' }, needs: { en: 'Sees all outlets in one place: dashboard, reports with Excel export, outlets, users, devices and the audit log.', id: 'Melihat semua outlet di satu tempat: dashboard, laporan dengan ekspor Excel, outlet, pengguna, perangkat, dan audit log.' } },
+      { name: { en: 'Manager', id: 'Manager' }, needs: { en: 'Approves voids, large discounts and refunds; manages prices, stock, online channels, reservations, loyalty and purchase orders.', id: 'Menyetujui pembatalan, diskon besar, dan refund; mengelola harga, stok, kanal online, reservasi, loyalti, dan purchase order.' } },
+      { name: { en: 'Cashier', id: 'Cashier' }, needs: { en: 'Takes orders and payments at the point of sale, runs cash shifts and keeps selling when the internet drops.', id: 'Menerima pesanan dan pembayaran di kasir, menjalankan shift kas, dan tetap berjualan saat internet putus.' } },
+      { name: { en: 'Kitchen', id: 'Kitchen' }, needs: { en: 'Follows tickets in real time per station, starts and completes them.', id: 'Mengikuti tiket secara real-time per stasiun, memulai dan menyelesaikannya.' } },
+      { name: { en: 'Guest', id: 'Guest' }, needs: { en: 'Orders from the phone by scanning the table QR code, and can request a table with the public reservation form.', id: 'Memesan dari ponsel dengan memindai QR meja, dan dapat meminta meja lewat formulir reservasi publik.' } },
+    ],
+    features: [
+      { id: 'OM-01', title: { en: 'Menu and master data', id: 'Menu dan data master' }, note: { en: 'Categories, items, modifiers, tables and prices per outlet, with Excel import and table QR PDFs.', id: 'Kategori, item, modifier, meja, dan harga per outlet, dengan impor Excel dan PDF QR meja.' } },
+      { id: 'OM-02', title: { en: 'Authentication and devices', id: 'Autentikasi dan perangkat' }, note: { en: 'Keycloak sign-in, roles per outlet, a revocable device token and a cashier switch with a PIN.', id: 'Masuk dengan Keycloak, peran per outlet, token perangkat yang dapat dicabut, dan pergantian kasir dengan PIN.' } },
+      { id: 'OM-03', title: { en: 'Orders and point of sale', id: 'Pesanan dan kasir' }, note: { en: 'An order state machine, a table map, modifiers, notes, held items, split and merged bills and open-price items.', id: 'State machine pesanan, peta meja, modifier, catatan, item ditahan, split dan gabung bill, serta item harga bebas.' } },
+      { id: 'OM-04', title: { en: 'Kitchen display', id: 'Layar dapur' }, note: { en: 'Real-time tickets per station with timers and channel labels.', id: 'Tiket real-time per stasiun dengan timer dan label kanal.' } },
+      { id: 'OM-05', title: { en: 'Payments and cash shifts', id: 'Pembayaran dan shift kas' }, note: { en: 'Cash, card and dynamic QRIS (Midtrans sandbox) with a verified, idempotent webhook; shifts with X and Z reports; refunds.', id: 'Tunai, kartu, dan QRIS dinamis (sandbox Midtrans) dengan webhook terverifikasi dan idempoten; shift dengan laporan X dan Z; refund.' } },
+      { id: 'OM-06', title: { en: 'Manager approvals', id: 'Persetujuan Manager' }, note: { en: 'Voids of sent items, large discounts and refunds wait for a Manager, in real time or with a PIN on the same device.', id: 'Pembatalan item terkirim, diskon besar, dan refund menunggu Manager, secara real-time atau dengan PIN di perangkat yang sama.' } },
+      { id: 'OM-07', title: { en: 'QR ordering at the table', id: 'Pesan lewat QR di meja' }, note: { en: 'The guest orders from the phone and pays at the end or pays first by QRIS, behind a signed table token.', id: 'Tamu memesan dari ponsel dan membayar di akhir atau membayar dulu lewat QRIS, dengan token meja bertanda tangan.' } },
+      { id: 'OM-08', title: { en: 'Offline-first sync', id: 'Sinkronisasi offline-first' }, note: { en: 'A PWA with a local queue; every write carries an Idempotency-Key, so a reconnect does not duplicate anything.', id: 'PWA dengan antrean lokal; setiap penulisan membawa Idempotency-Key, sehingga koneksi pulih tidak menggandakan apa pun.' } },
+      { id: 'OM-09', title: { en: 'Stock and recipes', id: 'Stok dan resep' }, note: { en: 'Stock as an append-only ledger, recipes, goods received, waste and counts, and low-stock warnings.', id: 'Stok sebagai buku besar append-only, resep, barang masuk, waste, dan penghitungan, serta peringatan stok rendah.' } },
+      { id: 'OM-10', title: { en: 'Online channels (simulator)', id: 'Kanal online (simulator)' }, note: { en: 'Delivery-app orders through an adapter with item mapping, commission and markup; a simulator stands in for GoFood, GrabFood and ShopeeFood.', id: 'Pesanan aplikasi pesan-antar lewat adapter dengan pemetaan item, komisi, dan markup; simulator menggantikan GoFood, GrabFood, dan ShopeeFood.' } },
+      { id: 'OM-11', title: { en: 'Reports and dashboard', id: 'Laporan dan dashboard' }, note: { en: 'Sales, products, peak hours, cashiers, shifts, stock and loyalty, with Excel export and print; figures reconcile with the source transactions.', id: 'Penjualan, produk, jam sibuk, kasir, shift, stok, dan loyalti, dengan ekspor Excel dan cetak; angkanya cocok dengan transaksi sumber.' } },
+      { id: 'OM-12', title: { en: 'Audit log, notifications and receipts', id: 'Audit log, notifikasi, dan struk' }, note: { en: 'An audit log with before and after values, in-app notifications and printed or emailed receipts.', id: 'Audit log dengan nilai sebelum dan sesudah, notifikasi dalam aplikasi, dan struk cetak atau email.' } },
+      { id: 'OM-13', title: { en: 'Loyalty and vouchers', id: 'Loyalti dan voucher' }, note: { en: 'Customers by phone with consent, a points ledger, per-outlet rates and vouchers.', id: 'Pelanggan lewat nomor telepon dengan persetujuan, buku besar poin, tarif per outlet, dan voucher.' } },
+      { id: 'OM-14', title: { en: 'Table reservations', id: 'Reservasi meja' }, note: { en: 'Staff bookings and a public form with consent and a rate limit, overlap and capacity checks, and reminders.', id: 'Pemesanan oleh staf dan formulir publik dengan persetujuan dan pembatasan laju, pemeriksaan tumpang tindih dan kapasitas, serta pengingat.' } },
+      { id: 'OM-15', title: { en: 'Supplier purchase orders', id: 'Purchase order pemasok' }, note: { en: 'Reorder suggestions and a PO flow with Owner approval above a limit, a PDF by email and receiving against the PO.', id: 'Saran pemesanan ulang dan alur PO dengan persetujuan Owner di atas batas, PDF lewat email, dan penerimaan terhadap PO.' } },
+      { id: 'OM-16', title: { en: 'Margin report per item', id: 'Laporan margin per item' }, note: { en: 'Net sales minus ingredient cost at the cost recorded when the item was sold.', id: 'Penjualan bersih dikurangi biaya bahan pada biaya yang tercatat saat item dijual.' } },
+      { id: 'OM-17', title: { en: 'Customer messages and AI summary', id: 'Pesan pelanggan dan ringkasan AI' }, note: { en: 'A capturing message simulator, and a daily summary and Owner assistant that use a template by default, labelled "Not AI (template)".', id: 'Simulator pesan yang menangkap pesan, serta ringkasan harian dan asisten Owner yang memakai template secara bawaan, berlabel "Not AI (template)".' } },
+    ],
+    aiFeatures: [],
+    architecture: {
+      intro: {
+        en: 'One deployable ASP.NET Core API with four layers, one React single-page app that also serves the kitchen display and the public QR pages, Keycloak for identity and PostgreSQL for data. Dependencies point one way, and Domain depends on nothing.',
+        id: 'Satu API ASP.NET Core yang dapat di-deploy dengan empat lapisan, satu aplikasi React satu halaman yang juga melayani layar dapur dan halaman QR publik, Keycloak untuk identitas, dan PostgreSQL untuk data. Dependensi satu arah, dan Domain tidak bergantung pada apa pun.',
+      },
+      diagrams: [
+        {
+          title: { en: 'Containers', id: 'Kontainer' },
+          def: {
+            nodes: [
+              { id: 'browser', label: 'Browser: React PWA (POS, KDS, QR menu)', col: 0, row: 1, kind: 'client' },
+              { id: 'api', label: 'api: ASP.NET Core .NET 10', col: 1, row: 1, kind: 'service' },
+              { id: 'kc', label: 'Keycloak (OIDC + PKCE)', col: 2, row: 2, kind: 'service' },
+              { id: 'pg', label: 'PostgreSQL 17', col: 2, row: 1, kind: 'data' },
+              { id: 's3', label: 'S3 files (SeaweedFS locally)', col: 2, row: 0, kind: 'external' },
+              { id: 'pay', label: 'Midtrans sandbox (QRIS)', col: 3, row: 0, kind: 'external' },
+              { id: 'mail', label: 'Email (SMTP)', col: 3, row: 1, kind: 'external' },
+              { id: 'sim', label: 'Channel and message simulators', col: 3, row: 2, kind: 'external' },
+            ],
+            edges: [
+              { from: 'browser', to: 'api', label: 'REST + SignalR' },
+              { from: 'browser', to: 'kc', label: 'sign-in' },
+              { from: 'api', to: 'pg' },
+              { from: 'api', to: 's3' },
+              { from: 'api', to: 'pay', label: 'webhook' },
+              { from: 'api', to: 'mail' },
+              { from: 'api', to: 'sim' },
+            ],
+          },
+        },
+        {
+          title: { en: 'Backend layers (dependencies point one way)', id: 'Lapisan backend (dependensi satu arah)' },
+          def: {
+            nodes: [
+              { id: 'api', label: 'Api', col: 0, row: 1, kind: 'client' },
+              { id: 'infra', label: 'Infrastructure', col: 2, row: 0, kind: 'external' },
+              { id: 'app', label: 'Application', col: 2, row: 2, kind: 'service' },
+              { id: 'domain', label: 'Domain', col: 3, row: 2, kind: 'data' },
+            ],
+            edges: [
+              { from: 'api', to: 'infra', label: 'DI wiring' },
+              { from: 'api', to: 'app', label: 'calls use cases' },
+              { from: 'infra', to: 'app', label: 'implements interfaces' },
+              { from: 'app', to: 'domain' },
+            ],
+          },
+        },
+      ],
+      layers: [
+        { name: 'OrderMans.Domain', does: { en: 'Entities, the order state machine and business invariants. No dependencies.', id: 'Entitas, state machine pesanan, dan invarian bisnis. Tanpa dependensi.' }, dependsOn: { en: 'Nothing', id: 'Tidak ada' } },
+        { name: 'OrderMans.Application', does: { en: 'One folder per use case, validation and the pricing rules. Reaches the outside only through interfaces such as IPaymentGateway, IFileStorage, IEmailSender and IClock. No mediator library.', id: 'Satu folder per use case, validasi, dan aturan harga. Menjangkau dunia luar hanya lewat antarmuka seperti IPaymentGateway, IFileStorage, IEmailSender, dan IClock. Tanpa library mediator.' }, dependsOn: { en: 'Domain', id: 'Domain' } },
+        { name: 'OrderMans.Infrastructure', does: { en: 'EF Core with Npgsql, migrations, the audit interceptor, S3, Midtrans, email, PDF and Excel, and the Hangfire jobs.', id: 'EF Core dengan Npgsql, migrasi, interceptor audit, S3, Midtrans, email, PDF dan Excel, serta job Hangfire.' }, dependsOn: { en: 'Application', id: 'Application' } },
+        { name: 'OrderMans.Api', does: { en: 'Minimal API endpoints, the SignalR hubs (Kitchen, Pos, Table, Notifications), error handling and security headers.', id: 'Endpoint Minimal API, hub SignalR (Kitchen, Pos, Table, Notifications), penanganan error, dan header keamanan.' }, dependsOn: { en: 'Infrastructure, Application', id: 'Infrastructure, Application' } },
+      ],
+    },
+    qualityGoals: [
+      { goal: { en: 'Responsiveness', id: 'Responsivitas' }, target: { en: 'An order reaches the kitchen display in under 2 seconds (p95); adding an item at the point of sale in under 200 ms', id: 'Pesanan sampai ke layar dapur dalam kurang dari 2 detik (p95); menambah item di kasir kurang dari 200 ms' }, response: { en: 'The cart is a draft on the device, SignalR pushes tickets, and the Playwright test with two browser contexts measures the delay', id: 'Keranjang berupa draf di perangkat, SignalR mendorong tiket, dan tes Playwright dengan dua konteks browser mengukur jedanya' } },
+      { goal: { en: 'Data integrity', id: 'Integritas data' }, target: { en: 'No order or payment is lost or duplicated, and report figures equal the source transactions', id: 'Tidak ada pesanan atau pembayaran yang hilang atau ganda, dan angka laporan sama dengan transaksi sumber' }, response: { en: 'Every device write goes through one queue with an Idempotency-Key, stock changes are append-only rows, money is whole rupiah, and reconciliation tests compare reports with random data', id: 'Setiap penulisan perangkat lewat satu antrean dengan Idempotency-Key, perubahan stok berupa baris append-only, uang berupa rupiah utuh, dan tes rekonsiliasi membandingkan laporan dengan data acak' } },
+      { goal: { en: 'Security and privacy', id: 'Keamanan dan privasi' }, target: { en: 'Authorization in the backend on every endpoint; no secrets in the repository; minimal customer data', id: 'Otorisasi di backend pada setiap endpoint; tidak ada rahasia di repositori; data pelanggan minimal' }, response: { en: 'A role policy on every endpoint plus a per-outlet role check, a 15-minute device JWT, rate limits, signed table tokens and verified webhooks, and consent before a phone number is kept', id: 'Kebijakan peran di setiap endpoint ditambah pemeriksaan peran per outlet, JWT perangkat 15 menit, pembatasan laju, token meja bertanda tangan, webhook terverifikasi, dan persetujuan sebelum nomor telepon disimpan' } },
+      { goal: { en: 'Accessibility', id: 'Aksesibilitas' }, target: { en: 'WCAG AA contrast and touch targets of at least 44 px (56 px for the main POS and kitchen buttons)', id: 'Kontras WCAG AA dan target sentuh minimal 44 px (56 px untuk tombol utama kasir dan dapur)' }, response: { en: 'Large touch targets for the tablet, strong status colours on the kitchen display, and Lighthouse accessibility of 100 on the public pages', id: 'Target sentuh besar untuk tablet, warna status yang kuat di layar dapur, dan aksesibilitas Lighthouse 100 pada halaman publik' } },
+      { goal: { en: 'Testability', id: 'Kemampuan diuji' }, target: { en: 'Line coverage of at least 70% and three integration tests per endpoint', id: 'Cakupan baris minimal 70% dan tiga tes integrasi per endpoint' }, response: { en: 'The latest full backend run passed 280 Domain, 83 Application and 589 API tests with none failing, plus Vitest and Playwright on the real stack; CI is the reference', id: 'Eksekusi backend penuh terakhir lulus 280 tes Domain, 83 Application, dan 589 API tanpa yang gagal, ditambah Vitest dan Playwright pada stack asli; CI adalah acuannya' } },
+      { goal: { en: 'Operability', id: 'Kemudahan operasi' }, target: { en: 'A reviewer can run the whole stack from a clean machine', id: 'Peninjau dapat menjalankan seluruh stack dari mesin bersih' }, response: { en: 'Docker Compose for PostgreSQL, Keycloak, SeaweedFS and Mailpit, one-click demo sign-in per role, 30 days of demo history and health checks; the production files were validated statically only', id: 'Docker Compose untuk PostgreSQL, Keycloak, SeaweedFS, dan Mailpit, masuk demo satu klik per peran, riwayat demo 30 hari, dan health check; berkas produksi baru divalidasi secara statis' } },
+    ],
+    design: [
+      {
+        title: { en: 'Security and authorization', id: 'Keamanan dan otorisasi' },
+        body: {
+          en: [
+            'Keycloak only authenticates (ADR-010). The roles per outlet live in the application database, so a person can be a Manager at one outlet and only a Cashier at another. Authorization has two layers: a role policy on every endpoint, and a check in Application that the role applies to the target outlet.',
+            'POS and kitchen devices use a revocable device token, exchanged for a 15-minute device JWT, and cashiers switch with a PIN (ADR-009). The PIN, public endpoints and webhooks are rate limited, webhook signatures are verified and table tokens are signed.',
+          ],
+          id: [
+            'Keycloak hanya mengautentikasi (ADR-010). Peran per outlet berada di database aplikasi, sehingga seseorang bisa menjadi Manager di satu outlet dan hanya Cashier di outlet lain. Otorisasi punya dua lapisan: kebijakan peran di setiap endpoint, dan pemeriksaan di Application bahwa peran itu berlaku untuk outlet tujuan.',
+            'Perangkat kasir dan dapur memakai token perangkat yang dapat dicabut, ditukar dengan JWT perangkat 15 menit, dan kasir berganti dengan PIN (ADR-009). PIN, endpoint publik, dan webhook dibatasi lajunya, tanda tangan webhook diverifikasi, dan token meja ditandatangani.',
+          ],
+        },
+      },
+      {
+        title: { en: 'Offline-first sync', id: 'Sinkronisasi offline-first' },
+        body: {
+          en: [
+            'The point of sale is a PWA. A cart lives on the device, and every change goes into a local queue that sends it to the normal REST endpoint with an Idempotency-Key (ADR-004). A reconnect replays the queue without duplicates, and the server stays the source of truth.',
+            'Two actions can be approved by a Manager offline, a void of sent items and a discount above the threshold, with a PIN proof that the server checks on sync. The residual risk of PIN guessing on a stolen tablet is written down in ADR-011.',
+          ],
+          id: [
+            'Kasir adalah PWA. Keranjang berada di perangkat, dan setiap perubahan masuk ke antrean lokal yang mengirimnya ke endpoint REST biasa dengan Idempotency-Key (ADR-004). Koneksi pulih memutar ulang antrean tanpa duplikat, dan server tetap menjadi sumber kebenaran.',
+            'Dua aksi dapat disetujui Manager secara offline, pembatalan item terkirim dan diskon di atas ambang, dengan bukti PIN yang diperiksa server saat sinkronisasi. Risiko sisa tebakan PIN pada tablet yang dicuri ditulis di ADR-011.',
+          ],
+        },
+      },
+      {
+        title: { en: 'Orders, payments and money', id: 'Pesanan, pembayaran, dan uang' },
+        body: {
+          en: [
+            'An order moves through a state machine in the Domain, and order, payment and item status are kept apart (ADR-003). Totals are computed in one place only, `OrderPricing`, in whole rupiah.',
+            'Payments sit behind `IPaymentGateway`, with the Midtrans sandbox for dynamic QRIS and a verified, idempotent webhook (ADR-006). Stock is a ledger of append-only movements with a cached balance (ADR-005), and a margin report uses the cost recorded at the time of sale.',
+          ],
+          id: [
+            'Pesanan bergerak lewat state machine di Domain, dan status pesanan, pembayaran, serta item dipisahkan (ADR-003). Total dihitung di satu tempat saja, `OrderPricing`, dalam rupiah utuh.',
+            'Pembayaran berada di balik `IPaymentGateway`, dengan sandbox Midtrans untuk QRIS dinamis dan webhook yang terverifikasi dan idempoten (ADR-006). Stok adalah buku besar pergerakan append-only dengan saldo ter-cache (ADR-005), dan laporan margin memakai biaya yang tercatat saat penjualan.',
+          ],
+        },
+      },
+      {
+        title: { en: 'Real-time events and background jobs', id: 'Event real-time dan job latar' },
+        body: {
+          en: [
+            'SignalR has four hubs: Kitchen, Pos, Table and Notifications. Events are sent only after `SaveChanges` succeeds, so a screen never shows something that was not saved.',
+            'Hangfire runs nine recurring jobs, for example the daily summaries, email and message outboxes with retries, the expiry of unaccepted channel orders, the check of waiting QRIS charges, reservation reminders and low-stock warnings.',
+          ],
+          id: [
+            'SignalR punya empat hub: Kitchen, Pos, Table, dan Notifications. Event dikirim hanya setelah `SaveChanges` berhasil, sehingga layar tidak pernah menampilkan sesuatu yang belum tersimpan.',
+            'Hangfire menjalankan sembilan job berkala, misalnya ringkasan harian, outbox email dan pesan dengan percobaan ulang, kedaluwarsa pesanan kanal yang tidak diterima, pemeriksaan tagihan QRIS yang menunggu, pengingat reservasi, dan peringatan stok rendah.',
+          ],
+        },
+      },
+      {
+        title: { en: 'Hardening and testing', id: 'Penguatan dan pengujian' },
+        body: {
+          en: [
+            'The latest full backend run passed 280 Domain, 83 Application and 589 API integration tests with none failing; 30 more need Docker and run in CI. Tests that need PostgreSQL start it with Testcontainers. Per-wave scripts against the real stack (PostgreSQL, Keycloak and the API) and independent SQL checks confirm that report figures equal the source transactions.',
+            'The web has Vitest per folder and Playwright specs against the real stack. The README states that the whole Vitest suite was not reported green in one local run on a small machine, so CI is the reference.',
+          ],
+          id: [
+            'Eksekusi backend penuh terakhir lulus 280 tes Domain, 83 Application, dan 589 tes integrasi API tanpa yang gagal; 30 lainnya butuh Docker dan berjalan di CI. Tes yang butuh PostgreSQL menyalakannya dengan Testcontainers. Skrip per gelombang pada stack asli (PostgreSQL, Keycloak, dan API) serta pemeriksaan SQL independen memastikan angka laporan sama dengan transaksi sumber.',
+            'Web punya Vitest per folder dan spec Playwright pada stack asli. README menyatakan bahwa seluruh suite Vitest belum dilaporkan hijau dalam satu eksekusi lokal di mesin kecil, sehingga CI adalah acuannya.',
+          ],
+        },
+      },
+      {
+        title: { en: 'Deployment', id: 'Deployment' },
+        body: {
+          en: [
+            'The production files are a Docker Compose stack with Caddy for HTTPS and security headers, and backup scripts, with a runbook that includes a small AWS EC2 instance. They were validated statically only: the images were not built and the production stack was not run end to end on the development machine. No live demo is deployed yet.',
+          ],
+          id: [
+            'Berkas produksi berupa stack Docker Compose dengan Caddy untuk HTTPS dan header keamanan, serta skrip backup, dengan runbook yang mencakup instance AWS EC2 kecil. Berkas itu baru divalidasi secara statis: image belum dibangun dan stack produksi belum dijalankan dari ujung ke ujung di mesin pengembangan. Belum ada demo langsung yang di-deploy.',
+          ],
+        },
+      },
+      {
+        title: { en: 'Known limitations', id: 'Keterbatasan yang diketahui' },
+        body: {
+          en: [
+            'The project lists what it does not do. Not built, on purpose: multi-tenant SaaS (designed in ADR-012), a retail version, official GoFood, GrabFood and ShopeeFood integration, direct thermal-printer printing, a real WhatsApp provider, a check of the AI adapter against a real provider and a first-run setup outside demo mode (F-25, planned), so the supported use today is demo mode.',
+            'Known gaps: Lighthouse performance on the public pages is 83 (landing) and 86 (QR menu), below the target of 90, measured on a small machine; the Indonesian texts were not reviewed by a native speaker; and a stolen tablet keeps the PIN-guessing risk recorded in ADR-011.',
+          ],
+          id: [
+            'Proyek mencantumkan yang tidak dikerjakannya. Sengaja tidak dibangun: SaaS multi-tenant (dirancang di ADR-012), versi retail, integrasi resmi GoFood, GrabFood, dan ShopeeFood, pencetakan langsung ke printer termal, penyedia WhatsApp sungguhan, pengecekan adapter AI terhadap penyedia sungguhan, dan pengaturan awal di luar mode demo (F-25, direncanakan), sehingga pemakaian yang didukung saat ini adalah mode demo.',
+            'Celah yang diketahui: performa Lighthouse pada halaman publik 83 (landing) dan 86 (menu QR), di bawah target 90, diukur di mesin kecil; teks bahasa Indonesia belum ditinjau penutur asli; dan tablet yang dicuri tetap memiliki risiko tebakan PIN yang dicatat di ADR-011.',
+          ],
+        },
+      },
+    ],
+    dataModules: [],
+    decisions: [
+      { id: 'ADR-001', title: { en: 'No mediator pattern', id: 'Tanpa pola mediator' }, summary: { en: 'Endpoints call Application use cases directly; no mediator library.', id: 'Endpoint memanggil use case Application secara langsung; tanpa library mediator.' } },
+      { id: 'ADR-002', title: { en: 'Minimal API instead of controllers', id: 'Minimal API, bukan controller' }, summary: { en: 'Endpoints are plain functions, grouped by feature.', id: 'Endpoint berupa fungsi biasa, dikelompokkan per fitur.' } },
+      { id: 'ADR-003', title: { en: 'Order state machine', id: 'State machine pesanan' }, summary: { en: 'The order lifecycle lives in the Domain; order, payment and item status are split.', id: 'Siklus pesanan berada di Domain; status pesanan, pembayaran, dan item dipisahkan.' } },
+      { id: 'ADR-004', title: { en: 'Offline-first with an idempotent queue', id: 'Offline-first dengan antrean idempoten' }, summary: { en: 'Every device write goes through a local queue to the normal endpoint; the server is the source of truth.', id: 'Setiap penulisan perangkat lewat antrean lokal ke endpoint biasa; server adalah sumber kebenaran.' } },
+      { id: 'ADR-005', title: { en: 'Stock as a ledger', id: 'Stok sebagai buku besar' }, summary: { en: 'Append-only StockMovement rows with a cached balance.', id: 'Baris StockMovement append-only dengan saldo ter-cache.' } },
+      { id: 'ADR-006', title: { en: 'Payments behind IPaymentGateway', id: 'Pembayaran di balik IPaymentGateway' }, summary: { en: 'Midtrans sandbox for QRIS with verified webhooks; a real provider is an adapter change.', id: 'Sandbox Midtrans untuk QRIS dengan webhook terverifikasi; penyedia sungguhan cukup mengganti adapter.' } },
+      { id: 'ADR-007', title: { en: 'Online channel simulator', id: 'Simulator kanal online' }, summary: { en: 'Delivery apps are simulated behind an adapter interface.', id: 'Aplikasi pesan-antar disimulasikan di balik antarmuka adapter.' } },
+      { id: 'ADR-008', title: { en: 'PostgreSQL instead of SQL Server', id: 'PostgreSQL, bukan SQL Server' }, summary: { en: 'PostgreSQL 17 with EF Core and Npgsql.', id: 'PostgreSQL 17 dengan EF Core dan Npgsql.' } },
+      { id: 'ADR-009', title: { en: 'Device token and PIN switch', id: 'Token perangkat dan pergantian PIN' }, summary: { en: 'A revocable device token, an opener login and a cashier switch with a PIN.', id: 'Token perangkat yang dapat dicabut, login pembuka, dan pergantian kasir dengan PIN.' } },
+      { id: 'ADR-010', title: { en: 'Roles per outlet in the app database', id: 'Peran per outlet di database aplikasi' }, summary: { en: 'Keycloak authenticates only; the roles per outlet are stored in the application.', id: 'Keycloak hanya mengautentikasi; peran per outlet disimpan di aplikasi.' } },
+      { id: 'ADR-011', title: { en: 'Offline manager PIN override', id: 'Override PIN manager offline' }, summary: { en: 'Two actions only, with the residual risk written down.', id: 'Hanya dua aksi, dengan risiko sisa yang dituliskan.' } },
+      { id: 'ADR-012', title: { en: 'Multi-tenant design (proposed, not built)', id: 'Desain multi-tenant (diusulkan, belum dibangun)' }, summary: { en: 'A design for several businesses on one installation; no code.', id: 'Rancangan untuk beberapa bisnis dalam satu instalasi; tanpa kode.' } },
+    ],
+    stackGroups: [
+      { group: { en: 'Backend', id: 'Backend' }, items: ['C#', '.NET 10', 'ASP.NET Core Minimal API', 'Clean Architecture', 'FluentValidation', 'Midtrans Core API (sandbox)', 'QuestPDF', 'ClosedXML', 'MailKit', 'Serilog', 'OpenAPI', 'Scalar'] },
+      { group: { en: 'Frontend', id: 'Frontend' }, items: ['React 19', 'TypeScript', 'Vite (PWA)', 'Dexie (IndexedDB)', 'TanStack Query', 'Zustand', 'react-i18next', 'Tailwind CSS', 'shadcn/ui', 'Recharts'] },
+      { group: { en: 'Data and files', id: 'Data dan berkas' }, items: ['PostgreSQL 17', 'Entity Framework Core 10', 'Npgsql', 'AWSSDK.S3', 'SeaweedFS (S3, local)'] },
+      { group: { en: 'Identity, real time and jobs', id: 'Identitas, real time, dan job' }, items: ['Keycloak 26', 'OpenID Connect with PKCE', 'SignalR', 'Hangfire (PostgreSQL storage)'] },
+      { group: { en: 'Testing', id: 'Pengujian' }, items: ['xUnit', 'Testcontainers', 'Vitest', 'Playwright'] },
+      { group: { en: 'Delivery', id: 'Pengiriman' }, items: ['Docker', 'Docker Compose', 'Caddy', 'GitHub Actions', 'Mailpit (local)'] },
+    ],
+    highlights: {
+      en: [
+        'One flow for every door: orders from the cashier, table QR codes and simulated delivery apps reach the kitchen, payments, cash shifts, stock and reports.',
+        'Offline-first point of sale: a local queue with an Idempotency-Key per write, so selling continues without internet and a reconnect creates no duplicates.',
+        'Two-layer authorization with roles per outlet, a revocable device token with a PIN switch, and a Manager approval for voids, large discounts and refunds.',
+        'Honest about what is real: the delivery apps, WhatsApp and the AI summary are simulators or templates, QRIS uses the Midtrans sandbox, and the page lists the gaps that remain.',
+        'The latest full backend run passed 280 Domain, 83 Application and 589 API integration tests with none failing, on top of per-wave scripts against the real stack.',
+        'Documentation in English and Indonesian: a PRD, system design with generated diagrams, 12 decision records, a technical Q&A, a deployment runbook and a roadmap of what is not built.',
+      ],
+      id: [
+        'Satu alur untuk setiap pintu: pesanan dari kasir, QR meja, dan aplikasi pesan-antar simulasi sampai ke dapur, pembayaran, shift kas, stok, dan laporan.',
+        'Kasir offline-first: antrean lokal dengan Idempotency-Key per penulisan, sehingga berjualan berlanjut tanpa internet dan koneksi pulih tidak membuat duplikat.',
+        'Otorisasi dua lapisan dengan peran per outlet, token perangkat yang dapat dicabut dengan pergantian PIN, dan persetujuan Manager untuk pembatalan, diskon besar, dan refund.',
+        'Jujur tentang yang nyata: aplikasi pesan-antar, WhatsApp, dan ringkasan AI berupa simulator atau template, QRIS memakai sandbox Midtrans, dan halaman ini mencantumkan celah yang tersisa.',
+        'Eksekusi backend penuh terakhir lulus 280 tes Domain, 83 Application, dan 589 tes integrasi API tanpa yang gagal, selain skrip per gelombang pada stack asli.',
+        'Dokumentasi dalam bahasa Inggris dan Indonesia: PRD, desain sistem dengan diagram yang dihasilkan, 12 catatan keputusan, tanya jawab teknis, runbook deployment, dan peta jalan hal yang belum dibangun.',
+      ],
+    },
+    docs: [],
+    phases: [
+      { n: 1, scope: { en: 'Foundation: solution, Docker Compose, authentication, devices, audit log, idempotency', id: 'Fondasi: solusi, Docker Compose, autentikasi, perangkat, audit log, idempotensi' }, done: true },
+      { n: 2, scope: { en: 'Menu and settings: items, modifiers, tables, prices per outlet, Excel import, outlets and users', id: 'Menu dan pengaturan: item, modifier, meja, harga per outlet, impor Excel, outlet, dan pengguna' }, done: true },
+      { n: 3, scope: { en: 'Orders, kitchen and approvals: point of sale, kitchen display, Manager approvals, PIN switch', id: 'Pesanan, dapur, dan persetujuan: kasir, layar dapur, persetujuan Manager, pergantian PIN' }, done: true },
+      { n: 4, scope: { en: 'Payments and shifts: cash, card, QRIS, split bills, refunds, X and Z reports', id: 'Pembayaran dan shift: tunai, kartu, QRIS, split bill, refund, laporan X dan Z' }, done: true },
+      { n: 5, scope: { en: 'QR ordering and offline: table QR ordering, offline-first sync, PWA cold start', id: 'Pesan lewat QR dan offline: pemesanan QR meja, sinkronisasi offline-first, cold start PWA' }, done: true },
+      { n: 6, scope: { en: 'Stock and reports: ledger, recipes, counts, reports, dashboard, Excel export', id: 'Stok dan laporan: buku besar, resep, penghitungan, laporan, dashboard, ekspor Excel' }, done: true },
+      { n: 7, scope: { en: 'Online channels and polish: channel simulator, email receipts, landing page, demo reset', id: 'Kanal online dan penyempurnaan: simulator kanal, struk email, halaman landing, reset demo' }, done: true },
+      { n: 8, scope: { en: 'Release preparation: production files, generated documentation, automated screenshots and flow animations', id: 'Persiapan rilis: berkas produksi, dokumentasi yang dihasilkan, tangkapan layar otomatis, dan animasi alur' }, done: true },
+      { n: 9, scope: { en: 'Version 2 (waves 9 to 12): open-price items, merged bills, offline PIN override, loyalty, reservations, messages, purchase orders, margin report, AI summary', id: 'Versi 2 (gelombang 9 sampai 12): item harga bebas, gabung bill, override PIN offline, loyalti, reservasi, pesan, purchase order, laporan margin, ringkasan AI' }, done: true },
+    ],
+    gallery: [
+      { kind: 'flow', file: 'flows/dine-in-payment.gif', width: 760, height: 562, caption: { en: `Dine-in order through payment. A frame sequence made from real screenshots, not a screen recording. Demo by ${DEMO_BY}`, id: `Pesanan makan di tempat sampai pembayaran. Urutan bingkai dari tangkapan layar asli, bukan rekaman layar. Demo oleh ${DEMO_BY}` } },
+      { kind: 'flow', file: 'flows/qr-pay-first.gif', width: 560, height: 1246, caption: { en: `QR order at the table, paying first. Demo by ${DEMO_BY}`, id: `Pesan lewat QR di meja, membayar dulu. Demo oleh ${DEMO_BY}` } },
+      { kind: 'flow', file: 'flows/void-with-approval.gif', width: 760, height: 562, caption: { en: `Void of a sent item with Manager approval. Demo by ${DEMO_BY}`, id: `Pembatalan item terkirim dengan persetujuan Manager. Demo oleh ${DEMO_BY}` } },
+      { kind: 'flow', file: 'flows/offline-sync.gif', width: 760, height: 562, caption: { en: `Offline cash sale, then sync without duplicates. Demo by ${DEMO_BY}`, id: `Penjualan tunai offline, lalu sinkronisasi tanpa duplikat. Demo oleh ${DEMO_BY}` } },
+      { kind: 'flow', file: 'flows/online-channel-order.gif', width: 760, height: 562, caption: { en: `Delivery-app order (simulated) accepted and handed over. Demo by ${DEMO_BY}`, id: `Pesanan aplikasi pesan-antar (simulasi) diterima dan diserahkan. Demo oleh ${DEMO_BY}` } },
+      { kind: 'shot', file: 'screenshots/pos-order-tablet.png', width: 1180, height: 820, caption: { en: `Point of sale: a cart with the menu grid. Demo by ${DEMO_BY}`, id: `Kasir: keranjang dengan grid menu. Demo oleh ${DEMO_BY}` } },
+      { kind: 'shot', file: 'screenshots/kds-tablet.png', width: 1180, height: 820, caption: { en: `Kitchen display: tickets, timers and channel labels. Demo by ${DEMO_BY}`, id: `Layar dapur: tiket, timer, dan label kanal. Demo oleh ${DEMO_BY}` } },
+      { kind: 'shot', file: 'screenshots/payment-tablet.png', width: 1180, height: 820, caption: { en: `Taking a cash payment with the change shown. Demo by ${DEMO_BY}`, id: `Menerima pembayaran tunai dengan kembalian ditampilkan. Demo oleh ${DEMO_BY}` } },
+      { kind: 'shot', file: 'screenshots/approvals-desktop.png', width: 1440, height: 900, caption: { en: `Approvals: a Manager decides voids, discounts and refunds. Demo by ${DEMO_BY}`, id: `Persetujuan: Manager memutuskan pembatalan, diskon, dan refund. Demo oleh ${DEMO_BY}` } },
+      { kind: 'shot', file: 'screenshots/dashboard-desktop.png', width: 1440, height: 900, caption: { en: `Owner dashboard: KPIs against the previous period and net sales per day. Demo by ${DEMO_BY}`, id: `Dashboard Owner: KPI dibanding periode sebelumnya dan penjualan bersih per hari. Demo oleh ${DEMO_BY}` } },
+      { kind: 'shot', file: 'screenshots/margin-report-desktop.png', width: 1440, height: 900, caption: { en: `Margin report per item at the cost recorded when it was sold. Demo by ${DEMO_BY}`, id: `Laporan margin per item pada biaya yang tercatat saat dijual. Demo oleh ${DEMO_BY}` } },
+      { kind: 'shot', file: 'screenshots/stock-desktop.png', width: 1440, height: 900, caption: { en: `Stock balances with the reorder target. Demo by ${DEMO_BY}`, id: `Saldo stok dengan target pemesanan ulang. Demo oleh ${DEMO_BY}` } },
+      { kind: 'shot', file: 'screenshots/qr-menu-mobile.png', width: 780, height: 1688, caption: { en: `The table QR menu on a phone. Demo by ${DEMO_BY}`, id: `Menu QR meja di ponsel. Demo oleh ${DEMO_BY}` } },
+    ],
+    links: [],
+  },
 ];
 
 export const getPersonalProject = (slug: string) => personalProjects.find((p) => p.slug === slug);

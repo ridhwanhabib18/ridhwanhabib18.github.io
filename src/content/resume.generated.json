@@ -116,6 +116,7 @@
         "QuestPDF",
         "ClosedXML",
         "PdfPig",
+        "MailKit",
         "Serilog",
         "Seq"
       ]
@@ -136,6 +137,8 @@
         "Tailwind CSS",
         "shadcn/ui",
         "Recharts",
+        "PWA",
+        "Dexie (IndexedDB)",
         "react-i18next",
         "oidc-client-ts",
         "Axios",
@@ -156,6 +159,7 @@
         "MinIO",
         "SeaweedFS",
         "Cloudflare R2",
+        "Midtrans",
         "SignalR",
         "Quartz.NET",
         "Hangfire",

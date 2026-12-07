@@ -66,9 +66,9 @@ describe('personal projects', () => {
       expect(p.docs, `${p.slug} docs`).toEqual([]);
       for (const d of p.decisions) expect(d.href, `${p.slug} ${d.id}`).toBeUndefined();
     }
-    for (const route of ['/work/schomans', '/work/coffee-roasto', '/work/linewise', '/id/work/linewise']) {
+    for (const route of ['/work/schomans', '/work/coffee-roasto', '/work/linewise', '/id/work/linewise', '/work/ordermans', '/id/work/ordermans']) {
       const { html } = render(route);
-      expect(html, route).not.toMatch(/github\.com\/ridhwanhabib18\/(schomans|capstone-coffee-roasto|LineWise)/i);
+      expect(html, route).not.toMatch(/github\.com\/ridhwanhabib18\/(schomans|capstone-coffee-roasto|LineWise|ordermans)/i);
       expect(html, route).toMatch(/available on request|tersedia atas permintaan/);
     }
   });
@@ -159,6 +159,31 @@ describe('personal projects', () => {
       expect(html, route).toContain('projects/linewise/flows/demo-tour.gif');
       expect((html.match(/<img [^>]*alt=""/g) ?? []).length, `${route} images without a description`).toBe(0);
       expect(html.match(/<img /g)?.length ?? 0, `${route} images`).toBeGreaterThanOrEqual(p.gallery.length);
+    }
+  });
+
+  it('show the OrderMans page in both languages, honest about simulators and credited to the owner', () => {
+    expect(routes).toContain('/work/ordermans');
+    expect(routes).toContain('/id/work/ordermans');
+    const p = personalProjects.find((x) => x.slug === 'ordermans')!;
+    expect(p.state).toBe('done');
+    const items = flat(p);
+    expect(new Set(items).size, 'a technology is listed twice').toBe(items.length);
+    for (const tech of ['.NET 10', 'PostgreSQL 17', 'Keycloak 26', 'SignalR', 'Hangfire (PostgreSQL storage)', 'React 19', 'Dexie (IndexedDB)', 'Playwright', 'Testcontainers', 'Caddy']) expect(items, tech).toContain(tech);
+    for (const g of p.gallery) {
+      expect(g.caption.en, g.file).toContain('Muhammad Ridhwan Habib Abdillah');
+      expect(g.caption.id, g.file).toContain('Muhammad Ridhwan Habib Abdillah');
+    }
+    for (const [route, expected] of [
+      ['/work/ordermans', ['Done', 'Overview', 'Features', 'OM-08', 'Key decisions (ADRs)', 'ADR-004', 'Tech stack', 'Dexie (IndexedDB)', 'Screenshots and flows', 'simulators or templates', 'Demo by Muhammad Ridhwan Habib Abdillah']],
+      ['/id/work/ordermans', ['Selesai', 'Ringkasan', 'Fitur', 'OM-08', 'Demo oleh Muhammad Ridhwan Habib Abdillah']],
+    ] as [string, string[]][]) {
+      const { html, head } = render(route);
+      for (const text of expected) expect(html, `${route}: ${text}`).toContain(text);
+      expect(head?.title, route).toContain('OrderMans');
+      expect(html, route).toContain('projects/ordermans/flows/dine-in-payment.gif');
+      expect((html.match(/<img [^>]*alt=""/g) ?? []).length, `${route} images without a description`).toBe(0);
+      expect(html, route).not.toMatch(/Demo123|owner@demo|111111/);
     }
   });
 
