@@ -16,6 +16,8 @@ export interface PersonalProject {
   status: L10n;
   role: L10n;
   year: string;
+  /** A screenshot for the card on the Projects page, one of the project's own pictures in public/projects/<slug>/. */
+  cover: { file: string; width: number; height: number; alt: L10n };
   tags: Tag[];
   /** The few technologies shown on the card. */
   cardStack: string[];
@@ -100,6 +102,7 @@ export const personalProjects: PersonalProject[] = [
     },
     role: { en: 'System Architect, System Design and Author, assisted by Claude', id: 'System Architect, System Design, dan Penulis, dibantu Claude' },
     year: '2026',
+    cover: { file: 'screenshots/principal/dashboard-desktop.png', width: 1440, height: 900, alt: { en: 'SchoMans Principal dashboard', id: 'Dashboard Principal SchoMans' } },
     tags: ['aspnet', 'react', 'realtime', 'data'],
     cardStack: ['.NET 10', 'ASP.NET Core Web API', 'SQL Server 2022', 'Keycloak', 'SignalR', 'React 19', 'TypeScript'],
     overview: {
@@ -315,6 +318,7 @@ export const personalProjects: PersonalProject[] = [
     },
     role: { en: 'Author of the thesis system (v1.0) and of the v2.0 rewrite', id: 'Penulis sistem skripsi (v1.0) dan penulisan ulang v2.0' },
     year: '2026',
+    cover: { file: 'screenshots/04-pid-running-15min.png', width: 2040, height: 1290, alt: { en: 'Coffee Roasto during a roast', id: 'Coffee Roasto saat roasting' } },
     tags: ['embedded', 'desktop'],
     cardStack: ['.NET 10', 'WPF', 'WPF-UI', 'ScottPlot', 'Arduino', 'PID control'],
     overview: {
@@ -530,6 +534,7 @@ export const personalProjects: PersonalProject[] = [
     },
     role: { en: 'System Architect, System Design and Author (Muhammad Ridhwan Habib Abdillah), assisted by Claude', id: 'Arsitek Sistem, Desain Sistem, dan Penulis (Muhammad Ridhwan Habib Abdillah), dibantu Claude' },
     year: '2026',
+    cover: { file: 'screenshots/dashboard.png', width: 1280, height: 2355, alt: { en: 'LineWise dashboard', id: 'Dashboard LineWise' } },
     tags: ['angular', 'aspnet', 'data'],
     cardStack: ['Angular', 'ASP.NET Core', 'PostgreSQL', 'Keycloak', 'Docker'],
     overview: {
@@ -790,6 +795,7 @@ export const personalProjects: PersonalProject[] = [
     },
     role: { en: 'System Architect, System Design and Author (Muhammad Ridhwan Habib Abdillah), assisted by Claude', id: 'Arsitek Sistem, Desain Sistem, dan Penulis (Muhammad Ridhwan Habib Abdillah), dibantu Claude' },
     year: '2026',
+    cover: { file: 'screenshots/pos-order-tablet.png', width: 1180, height: 820, alt: { en: 'OrderMans point of sale', id: 'Kasir OrderMans' } },
     tags: ['aspnet', 'react', 'realtime'],
     cardStack: ['ASP.NET Core', 'React', 'PostgreSQL', 'SignalR', 'Keycloak'],
     overview: {

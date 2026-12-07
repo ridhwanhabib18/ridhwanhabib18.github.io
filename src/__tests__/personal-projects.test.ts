@@ -60,6 +60,15 @@ describe('personal projects', () => {
     }
   });
 
+  it('have a cover screenshot for the card, taken from their own pictures, with the stated size', () => {
+    for (const p of personalProjects) {
+      both(p.cover.alt, `${p.slug} cover alt`);
+      expect(existsSync(`public/projects/${p.slug}/${p.cover.file}`), `${p.slug} cover file`).toBe(true);
+      expect(imageSize(`${p.slug}/${p.cover.file}`), `${p.slug} cover size`).toEqual([p.cover.width, p.cover.height]);
+      expect(p.gallery.map((g) => g.file), `${p.slug} cover is also in the gallery`).toContain(p.cover.file);
+    }
+  });
+
   it('keep the code private: no link to a project repository, and a note that it is available on request', () => {
     for (const p of personalProjects) {
       expect(p.links, `${p.slug} links`).toEqual([]);

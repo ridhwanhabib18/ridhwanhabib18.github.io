@@ -268,6 +268,15 @@ export function PersonalProjectCard({ p }: { p: PersonalProject }) {
   const { t, l, path } = useI18n();
   return (
     <Card className="lift group relative h-full gap-3">
+      <img
+        src={`${import.meta.env.BASE_URL}projects/${p.slug}/${p.cover.file}`}
+        alt={l(p.cover.alt)}
+        width={p.cover.width}
+        height={p.cover.height}
+        loading="lazy"
+        decoding="async"
+        className="-mt-5 aspect-[16/9] w-full rounded-t-2xl border-b object-cover object-top"
+      />
       <CardHeader className="flex-row flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
           <Badge variant="outline">
