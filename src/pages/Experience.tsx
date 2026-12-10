@@ -3,6 +3,7 @@ import { Link } from '@/components/TransitionLink';
 import { ChevronDown } from 'lucide-react';
 import { Seo } from '@/components/Seo';
 import { AppIcon } from '@/components/icons';
+import { CompanyLogo } from '@/components/CompanyLogo';
 import { Reveal } from '@/components/Reveal';
 import { EducationEntry, StackChips } from '@/components/Parts';
 import { Badge } from '@/components/ui/badge';
@@ -49,12 +50,15 @@ export default function Experience() {
                 <Card className="gap-3">
                   <CardContent className="px-4 sm:px-5">
                     <div className="flex flex-wrap items-start justify-between gap-3">
-                      <div>
-                        <h2 className="flex flex-wrap items-center gap-2 text-xl font-bold">
-                          {r.company}
-                          {current && <Badge variant="success">{t('badge.current')}</Badge>}
-                        </h2>
-                        <p className="mt-1 font-medium text-primary">{l(r.title)}</p>
+                      <div className="flex min-w-0 items-start gap-3">
+                        <CompanyLogo id={r.id} company={r.company} />
+                        <div className="min-w-0">
+                          <h2 className="flex flex-wrap items-center gap-2 text-xl font-bold">
+                            {r.company}
+                            {current && <Badge variant="success">{t('badge.current')}</Badge>}
+                          </h2>
+                          <p className="mt-1 font-medium text-primary">{l(r.title)}</p>
+                        </div>
                       </div>
                       <p className="space-y-1 text-left text-sm text-muted-foreground sm:text-right">
                         <span className="flex items-center gap-1.5 sm:justify-end">

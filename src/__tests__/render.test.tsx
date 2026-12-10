@@ -3,6 +3,7 @@ import { renderToString } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
 import App from '../App';
 import { projects } from '../content/projects';
+import { roles } from '../content/experience';
 
 const render = (url: string) =>
   renderToString(
@@ -26,6 +27,11 @@ describe('static render of every route', () => {
       });
     }
   }
+
+  it('shows a logo tile for every role on the Experience page', () => {
+    const html = render('/experience');
+    expect(html.match(/data-slot="company-logo"/g)?.length).toBe(roles.length);
+  });
 
   it('shows the not-found page for an unknown case study', () => {
     expect(render('/work/does-not-exist')).toContain('Page not found');
