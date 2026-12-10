@@ -50,7 +50,7 @@ export default function Experience() {
                 <Card className="gap-3">
                   <CardContent className="px-4 sm:px-5">
                     <div className="flex flex-wrap items-start justify-between gap-3">
-                      <div className="flex min-w-0 items-start gap-3">
+                      <div className="flex min-w-0 items-center gap-3">
                         <CompanyLogo id={r.id} company={r.company} />
                         <div className="min-w-0">
                           <h2 className="flex flex-wrap items-center gap-2 text-xl font-bold">
