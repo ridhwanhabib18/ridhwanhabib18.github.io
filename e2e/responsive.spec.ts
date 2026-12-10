@@ -68,6 +68,14 @@ for (const width of [360, 390]) {
   test.describe(`phone ${width}px`, () => {
     test.use({ viewport: { width, height: 800 }, isMobile: true, hasTouch: true });
 
+    test('the availability dot stays a circle when its text wraps', async ({ page }) => {
+      await page.goto('/');
+      const box = await page.locator('span.rounded-full.bg-success').first().boundingBox();
+      expect(box).not.toBeNull();
+      expect(box!.width).toBeCloseTo(8, 0);
+      expect(box!.height).toBeCloseTo(8, 0);
+    });
+
     for (const route of ROUTES) {
       test(`${route} has no overflow or clipped content`, async ({ page }) => {
         await page.goto(route);

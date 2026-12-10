@@ -58,7 +58,7 @@ export default function Home() {
           <div className="flex flex-col items-center text-center xl:items-start xl:text-left">
           {profile.available && (
             <Badge variant="outline" className={cn(rise, 'max-w-full gap-2 rounded-2xl px-3 py-1 text-center text-sm font-normal whitespace-normal text-muted-foreground sm:rounded-full')}>
-              <span className="size-2 rounded-full bg-success" aria-hidden="true" />
+              <span className="size-2 shrink-0 rounded-full bg-success" aria-hidden="true" />
               {l(profile.availability)}
             </Badge>
           )}
