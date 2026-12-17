@@ -125,16 +125,17 @@ Everything is organised under four principles, **POUR**: Perceivable, Operable, 
 
 ### Latest measurement
 
-Measured with `LH_RUNS=3 npm run lighthouse` (median of 3) on the built site after the animation work (2026-11-06, Edge, simulated mid-range phone for "mobile"):
+Measured with `LH_RUNS=3 npm run lighthouse` (median of 3) on the built site after the FactoMans page and the new diagram style (2026-12-17, Edge, simulated mid-range phone for "mobile"), on 12 pages:
 
 | | Performance | Accessibility | Best Practices | SEO |
 |---|---|---|---|---|
-| **Desktop**, all 9 pages | 100 | 100 | 100 | 100 |
-| **Mobile**, all 9 pages | 98 to 100 (home page 100) | 100 | 100 | 100 |
+| **Desktop**, all 12 pages | 100 | 100 | 100 | 100 |
+| **Mobile**, all 12 pages | 90 to 99 (home page 97) | 100 | 100 | 100 |
 
-- **Layout shift (CLS) is 0** on every page; **LCP** is 0.8 to 0.9 s on most pages (2.3 s on Experience).
-- Mobile Performance moves a few points between runs. Single runs of `/resume/` (85) and `/about/` (90) came out low while the machine was busy; measured again three times each they scored 98 to 100 and 97 to 100. Use `LH_RUNS=3 npm run lighthouse` for steadier numbers.
-- The Accessibility score of 100 and the axe tests (WCAG 2.2 A and AA, dark and light theme, 19 pages) agree. As explained above, that is a strong sign but not a certificate.
+- **Layout shift (CLS) is 0** on every page; **LCP** is 0.3 to 0.4 s on desktop and 0.9 to 1.4 s on mobile.
+- The lowest mobile scores are the longest project pages (OrderMans and SchoMans, 90; LineWise, 91): their total blocking time is about 400 ms. They are the pages with the most content.
+- Mobile Performance moves a few points between runs. Use `LH_RUNS=3 npm run lighthouse` for steadier numbers.
+- The Accessibility score of 100 and the axe tests (WCAG 2.2 A and AA, dark and light theme) agree. As explained above, that is a strong sign but not a certificate.
 
 What was fixed because of these measurements: the home and Experience pages hid their top content until JavaScript had run (LCP 2.5 s), text jumped when the web font arrived (CLS 0.085 on Work), the About page used an invalid definition list, the Demo page skipped a heading level, and the language button's accessible name did not contain its visible text "ID".
 
