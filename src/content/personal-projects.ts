@@ -102,7 +102,7 @@ export const personalProjects: PersonalProject[] = [
     },
     role: { en: 'System Architect, System Design and Author, assisted by Claude', id: 'System Architect, System Design, dan Penulis, dibantu Claude' },
     year: '2026',
-    cover: { file: 'screenshots/principal/dashboard-desktop.png', width: 1440, height: 900, alt: { en: 'SchoMans Principal dashboard', id: 'Dashboard Principal SchoMans' } },
+    cover: { file: 'screenshots/teacher/attendance-desktop.png', width: 1440, height: 900, alt: { en: 'SchoMans attendance for a teacher', id: 'Absensi guru di SchoMans' } },
     tags: ['aspnet', 'react', 'realtime', 'data'],
     cardStack: ['.NET 10', 'ASP.NET Core Web API', 'SQL Server 2022', 'Keycloak', 'SignalR', 'React 19', 'TypeScript'],
     overview: {
@@ -1056,6 +1056,298 @@ export const personalProjects: PersonalProject[] = [
       { kind: 'shot', file: 'screenshots/margin-report-desktop.png', width: 1440, height: 900, caption: { en: `Margin report per item at the cost recorded when it was sold. Demo by ${DEMO_BY}`, id: `Laporan margin per item pada biaya yang tercatat saat dijual. Demo oleh ${DEMO_BY}` } },
       { kind: 'shot', file: 'screenshots/stock-desktop.png', width: 1440, height: 900, caption: { en: `Stock balances with the reorder target. Demo by ${DEMO_BY}`, id: `Saldo stok dengan target pemesanan ulang. Demo oleh ${DEMO_BY}` } },
       { kind: 'shot', file: 'screenshots/qr-menu-mobile.png', width: 780, height: 1688, caption: { en: `The table QR menu on a phone. Demo by ${DEMO_BY}`, id: `Menu QR meja di ponsel. Demo oleh ${DEMO_BY}` } },
+    ],
+    links: [],
+  },
+  {
+    slug: 'factomans',
+    title: { en: 'FactoMans: Factory Machine Monitoring', id: 'FactoMans: Pemantauan Mesin Pabrik' },
+    summary: {
+      en: 'Machines send data over MQTT and FactoMans shows live status, OEE per machine, line and shift, vibration and temperature alarms, downtime with reasons, maintenance tickets, shift reports and over-the-air firmware updates. An AI assistant only gives suggestions that a person reviews. A portfolio project on fictional data, with an ASP.NET Core API, TimescaleDB and a React dashboard.',
+      id: 'Mesin mengirim data lewat MQTT dan FactoMans menampilkan status langsung, OEE per mesin, lini, dan shift, alarm getaran dan suhu, downtime beserta alasannya, tiket perawatan, laporan shift, dan update firmware lewat udara. Asisten AI hanya memberi saran yang ditinjau orang. Proyek portofolio dengan data fiktif, dengan API ASP.NET Core, TimescaleDB, dan dasbor React.',
+    },
+    state: 'done',
+    status: {
+      en: 'All eight phases of the plan are built and tested (latest numbers from 17 December 2026). The ESP32 firmware sketch has never been compiled, no real device or public Wokwi project exists, and no live demo is deployed yet. Demo by Muhammad Ridhwan Habib Abdillah, on fictional data.',
+      id: 'Kedelapan fase rencana sudah dibangun dan diuji (angka terbaru per 17 Desember 2026). Sketsa firmware ESP32 belum pernah dikompilasi, belum ada perangkat nyata atau proyek Wokwi publik, dan belum ada demo langsung yang di-deploy. Demo oleh Muhammad Ridhwan Habib Abdillah, dengan data fiktif.',
+    },
+    role: { en: 'System Architect, System Design and Author (Muhammad Ridhwan Habib Abdillah), assisted by Claude', id: 'Arsitek Sistem, Desain Sistem, dan Penulis (Muhammad Ridhwan Habib Abdillah), dibantu Claude' },
+    year: '2026',
+    cover: { file: 'screenshots/floor.png', width: 1280, height: 1705, alt: { en: 'FactoMans factory floor', id: 'Lantai produksi FactoMans' } },
+    tags: ['aspnet', 'react', 'realtime', 'embedded', 'data'],
+    cardStack: ['ASP.NET Core', 'MQTT', 'TimescaleDB', 'React', 'Keycloak'],
+    overview: {
+      en: [
+        'In a plant, a machine stops and the first sign is often a person walking by. Vibration creeps up for days before a bearing fails, the downtime reason is written on paper afterwards, and the OEE of a shift is worked out in a spreadsheet the next day. FactoMans reads the machines continuously and puts status, OEE, alarms, downtime and maintenance in one place, with the same numbers on the dashboard, in the API and in the shift report.',
+        'It is built for one plant with several lines and five roles, from the operator who picks a downtime reason to the manager who reads OEE and archived reports. Devices (an ESP32 or the simulator) publish telemetry over MQTT with TLS, one account per device. The system only reads the machines and never controls them. It runs on fictional data, with 12 virtual machines and a "worn bearing" story.',
+      ],
+      id: [
+        'Di pabrik, mesin berhenti dan tanda pertamanya sering kali orang yang kebetulan lewat. Getaran naik pelan selama berhari-hari sebelum bearing rusak, alasan downtime ditulis di kertas sesudahnya, dan OEE satu shift dihitung di spreadsheet keesokan harinya. FactoMans membaca mesin terus-menerus dan menyatukan status, OEE, alarm, downtime, dan perawatan di satu tempat, dengan angka yang sama di dasbor, di API, dan di laporan shift.',
+        'Sistem ini dibuat untuk satu pabrik dengan beberapa lini dan lima peran, dari operator yang memilih alasan downtime sampai manager yang membaca OEE dan arsip laporan. Perangkat (ESP32 atau simulator) menerbitkan telemetry lewat MQTT dengan TLS, satu akun per perangkat. Sistem hanya membaca mesin dan tidak pernah mengendalikannya. Sistem berjalan pada data fiktif, dengan 12 mesin virtual dan cerita "bearing aus".',
+      ],
+    },
+    roles: [
+      { name: { en: 'Operator', id: 'Operator' }, needs: { en: 'Picks the downtime reason and records rejected units at the machine.', id: 'Memilih alasan downtime dan mencatat unit reject di mesin.' } },
+      { name: { en: 'Technician', id: 'Technician' }, needs: { en: 'Acknowledges alarms, opens and closes maintenance tickets and reads a machine history.', id: 'Meng-acknowledge alarm, membuat dan menutup tiket perawatan, dan membaca riwayat mesin.' } },
+      { name: { en: 'Supervisor', id: 'Supervisor' }, needs: { en: 'Follows the lines they are assigned to and reads the shift reports.', id: 'Memantau lini yang ditugaskan dan membaca laporan shift.' } },
+      { name: { en: 'Manager', id: 'Manager' }, needs: { en: 'Reads OEE and trends across the plant, the report archive and the AI assistant, and creates TV screens.', id: 'Membaca OEE dan tren di seluruh pabrik, arsip laporan, dan asisten AI, serta membuat layar TV.' } },
+      { name: { en: 'Admin', id: 'Admin' }, needs: { en: 'Manages master data, devices, firmware, alarm thresholds and reads the audit log.', id: 'Mengelola data master, perangkat, firmware, ambang alarm, dan membaca audit log.' } },
+    ],
+    features: [
+      { id: 'FM-01', title: { en: 'Master data', id: 'Data master' }, note: { en: 'Plant, lines, machines with an ideal cycle time, shifts (including a night shift past midnight), reasons, thresholds and Excel import.', id: 'Pabrik, lini, mesin dengan ideal cycle time, shift (termasuk shift malam melewati tengah malam), alasan, ambang, dan impor Excel.' } },
+      { id: 'FM-02', title: { en: 'Sign-in and roles', id: 'Masuk dan peran' }, note: { en: 'Keycloak (OIDC with PKCE), five roles, data limited to the user’s lines, and read-only display tokens for TVs.', id: 'Keycloak (OIDC dengan PKCE), lima peran, data dibatasi ke lini pengguna, dan token tampilan read-only untuk TV.' } },
+      { id: 'FM-03', title: { en: 'Devices and MQTT', id: 'Perangkat dan MQTT' }, note: { en: 'A broker account per device that is shown once, TLS and ACL, telemetry every 2 seconds, idempotent by sequence, restart detection and store-and-forward.', id: 'Akun broker per perangkat yang tampil sekali, TLS dan ACL, telemetry tiap 2 detik, idempoten per urutan, deteksi restart, dan store-and-forward.' } },
+      { id: 'FM-04', title: { en: 'Live status and dashboard', id: 'Status langsung dan dasbor' }, note: { en: 'Running, Idle, Down and Offline, machine cards updated by SignalR and an andon screen for a big TV.', id: 'Running, Idle, Down, dan Offline, kartu mesin yang diperbarui lewat SignalR, dan layar andon untuk TV besar.' } },
+      { id: 'FM-05', title: { en: 'OEE', id: 'OEE' }, note: { en: 'Availability, performance, quality and OEE per machine, line, plant and shift, finalised when the shift ends, from one calculator used everywhere.', id: 'Availability, performance, quality, dan OEE per mesin, lini, pabrik, dan shift, difinalkan saat shift selesai, dari satu kalkulator yang dipakai di mana-mana.' } },
+      { id: 'FM-06', title: { en: 'Downtime', id: 'Downtime' }, note: { en: 'One record per Down period, a reason chosen by a person, a flag when there is no reason after 15 minutes, manual rejects and a Pareto chart.', id: 'Satu catatan per periode Down, alasan dipilih orang, penanda bila tanpa alasan setelah 15 menit, reject manual, dan grafik Pareto.' } },
+      { id: 'FM-07', title: { en: 'Alarms', id: 'Alarm' }, note: { en: 'Temperature, warning and critical vibration, Offline, Down without a reason and statistical anomalies, with hysteresis so they do not flicker, and email for critical alarms.', id: 'Suhu, getaran peringatan dan kritis, Offline, Down tanpa alasan, dan anomali statistik, dengan histeresis agar tidak berkedip, serta email untuk alarm kritis.' } },
+      { id: 'FM-08', title: { en: 'Machine history', id: 'Riwayat mesin' }, note: { en: 'Charts of temperature, vibration and output with downtime bands, alarm markers and Excel export, from per-minute summaries kept for a year.', id: 'Grafik suhu, getaran, dan produksi dengan band downtime, penanda alarm, dan ekspor Excel, dari ringkasan per menit yang disimpan satu tahun.' } },
+      { id: 'FM-09', title: { en: 'Maintenance tickets', id: 'Tiket perawatan' }, note: { en: 'Created from an alarm or by hand, with a status flow, an action note, MTTR and MTBF.', id: 'Dibuat dari alarm atau manual, dengan alur status, catatan tindakan, MTTR, dan MTBF.' } },
+      { id: 'FM-10', title: { en: 'Shift reports', id: 'Laporan shift' }, note: { en: 'PDF and Excel with the same figures as the dashboard, created again on demand, made automatically when a shift ends and archived.', id: 'PDF dan Excel dengan angka yang sama seperti dasbor, dibuat ulang kapan saja, dibuat otomatis saat shift selesai dan diarsipkan.' } },
+      { id: 'FM-11', title: { en: 'Simulator', id: 'Simulator' }, note: { en: '12 virtual machines with behaviour profiles, a "worn bearing" story and a load test of 200 machines.', id: '12 mesin virtual dengan profil perilaku, cerita "bearing aus", dan uji beban 200 mesin.' } },
+      { id: 'FM-12', title: { en: 'Firmware updates over the air', id: 'Update firmware lewat udara' }, note: { en: 'Upload an image, test it on one device, then roll it out to all, with the hash checked; a rollout is refused before a successful test.', id: 'Unggah image, uji di satu perangkat, lalu rollout ke semua, dengan hash diperiksa; rollout ditolak sebelum ada uji yang berhasil.' } },
+      { id: 'FM-13', title: { en: 'AI assistant and root-cause drafts', id: 'Asisten AI dan draf penyebab' }, note: { en: 'Questions answered with read-only tools and drafts of an alarm’s cause, always labelled as AI and accepted or rejected by a person.', id: 'Pertanyaan dijawab dengan alat baca-saja dan draf penyebab alarm, selalu berlabel AI dan diterima atau ditolak orang.' } },
+      { id: 'FM-14', title: { en: 'Audit log and email', id: 'Audit log dan email' }, note: { en: 'Who changed what and when, with the values before and after, and email for critical alarms over SMTP.', id: 'Siapa mengubah apa dan kapan, dengan nilai sebelum dan sesudah, serta email alarm kritis lewat SMTP.' } },
+    ],
+    aiFeatures: [],
+    architecture: {
+      intro: {
+        en: 'Devices publish over MQTT to a broker. The API validates every message, puts it in a bounded queue and a separate worker writes batches to PostgreSQL with TimescaleDB. The React dashboard reads through REST and live updates through SignalR. Dependencies in the backend point one way, and Domain depends on nothing.',
+        id: 'Perangkat menerbitkan lewat MQTT ke broker. API memvalidasi setiap pesan, memasukkannya ke antrean terbatas, dan pekerja terpisah menulis batch ke PostgreSQL dengan TimescaleDB. Dasbor React membaca lewat REST dan pembaruan langsung lewat SignalR. Dependensi di backend satu arah, dan Domain tidak bergantung pada apa pun.',
+      },
+      diagrams: [
+        {
+          title: { en: 'From the machine to the dashboard', id: 'Dari mesin ke dasbor' },
+          def: {
+            nodes: [
+              { id: 'dev', label: 'ESP32 or simulator', col: 0, row: 1, kind: 'client' },
+              { id: 'mqtt', label: 'Mosquitto (MQTT, TLS, ACL per device)', col: 1, row: 1, kind: 'service' },
+              { id: 'api', label: 'api: ASP.NET Core .NET 10', col: 2, row: 1, kind: 'service' },
+              { id: 'db', label: 'PostgreSQL + TimescaleDB', col: 3, row: 1, kind: 'data' },
+              { id: 'web', label: 'React dashboard', col: 2, row: 0, kind: 'client' },
+              { id: 'kc', label: 'Keycloak (OIDC + PKCE)', col: 3, row: 0, kind: 'service' },
+              { id: 's3', label: 'S3: reports and firmware', col: 3, row: 2, kind: 'external' },
+            ],
+            edges: [
+              { from: 'dev', to: 'mqtt', label: 'telemetry' },
+              { from: 'mqtt', to: 'api', label: 'queue, batch insert' },
+              { from: 'api', to: 'db' },
+              { from: 'api', to: 'web', label: 'REST + SignalR' },
+              { from: 'web', to: 'kc', label: 'sign-in' },
+              { from: 'api', to: 's3' },
+            ],
+          },
+        },
+        {
+          title: { en: 'Backend layers (dependencies point one way)', id: 'Lapisan backend (dependensi satu arah)' },
+          def: {
+            nodes: [
+              { id: 'api', label: 'Api', col: 0, row: 1, kind: 'client' },
+              { id: 'infra', label: 'Infrastructure', col: 2, row: 0, kind: 'external' },
+              { id: 'app', label: 'Application', col: 2, row: 2, kind: 'service' },
+              { id: 'domain', label: 'Domain', col: 3, row: 2, kind: 'data' },
+            ],
+            edges: [
+              { from: 'api', to: 'infra', label: 'DI wiring' },
+              { from: 'api', to: 'app', label: 'calls use cases' },
+              { from: 'infra', to: 'app', label: 'implements interfaces' },
+              { from: 'app', to: 'domain' },
+            ],
+          },
+        },
+      ],
+      layers: [
+        { name: 'FactoMans.Domain', does: { en: 'Entities, machine status, the OEE rules and the alarm rules. Business rules and status changes are methods of the entities. No dependencies.', id: 'Entitas, status mesin, aturan OEE, dan aturan alarm. Aturan bisnis dan perubahan status adalah method entitas. Tanpa dependensi.' }, dependsOn: { en: 'Nothing', id: 'Tidak ada' } },
+        { name: 'FactoMans.Application', does: { en: 'One folder per use case, and the interfaces to the outside such as IMqttPublisher, ITelemetryStore and IAiService. Business errors are a Result<T>. No mediator library.', id: 'Satu folder per use case, dan antarmuka ke luar seperti IMqttPublisher, ITelemetryStore, dan IAiService. Galat bisnis adalah Result<T>. Tanpa library mediator.' }, dependsOn: { en: 'Domain', id: 'Domain' } },
+        { name: 'FactoMans.Infrastructure', does: { en: 'EF Core, MQTT, S3, the AI providers, PDF and Excel, and the Hangfire jobs.', id: 'EF Core, MQTT, S3, penyedia AI, PDF dan Excel, dan job Hangfire.' }, dependsOn: { en: 'Application', id: 'Application' } },
+        { name: 'FactoMans.Api', does: { en: 'Minimal API endpoints, one file per feature, and the SignalR hub.', id: 'Endpoint Minimal API, satu berkas per fitur, dan hub SignalR.' }, dependsOn: { en: 'Infrastructure, Application', id: 'Infrastructure, Application' } },
+      ],
+    },
+    qualityGoals: [
+      { goal: { en: 'Responsiveness', id: 'Responsivitas' }, target: { en: 'Data from a device on the dashboard in under 2 seconds', id: 'Data dari perangkat tampil di dasbor dalam kurang dari 2 detik' }, response: { en: 'Measured end to end from an MQTT publish to the change in the browser: median 173 ms, p95 203 ms, maximum 539 ms, on the same machine as the simulator', id: 'Diukur dari ujung ke ujung dari publish MQTT sampai berubah di browser: median 173 ms, p95 203 ms, maksimum 539 ms, di mesin yang sama dengan simulator' } },
+      { goal: { en: 'Robustness', id: 'Ketahanan' }, target: { en: 'One bad message never stops ingestion, and nothing is lost or duplicated when a device resends', id: 'Satu pesan buruk tidak pernah menghentikan ingestion, dan tidak ada yang hilang atau ganda saat perangkat mengirim ulang' }, response: { en: 'Validation before a bounded queue, batch inserts, an idempotent key per message and store-and-forward on the device; a load test of 200 machines for 10 minutes ran at 100 messages per second with p95 243 ms and no lost or duplicate data', id: 'Validasi sebelum antrean terbatas, insert per batch, kunci idempoten per pesan, dan store-and-forward di perangkat; uji beban 200 mesin selama 10 menit berjalan pada 100 pesan per detik dengan p95 243 ms dan tanpa data hilang atau ganda' } },
+      { goal: { en: 'Security and privacy', id: 'Keamanan dan privasi' }, target: { en: 'Every device has its own credentials limited to its topics; access is checked in the backend', id: 'Setiap perangkat punya kredensial sendiri yang dibatasi ke topiknya; akses diperiksa di backend' }, response: { en: 'TLS and an ACL per device on the broker, Keycloak for people, a role policy on every endpoint plus a check of the user’s lines in Application, and rate limits', id: 'TLS dan ACL per perangkat di broker, Keycloak untuk orang, kebijakan peran di setiap endpoint ditambah pemeriksaan lini pengguna di Application, dan pembatasan laju' } },
+      { goal: { en: 'Accessibility', id: 'Aksesibilitas' }, target: { en: 'Status is never shown by colour alone, and contrast is enough', id: 'Status tidak pernah ditunjukkan hanya dengan warna, dan kontras cukup' }, response: { en: 'Icon and text with every status colour; axe found no violation on 18 pages, a contrast scan failed no text element, and no page overflows at 360 px', id: 'Ikon dan teks bersama setiap warna status; axe tidak menemukan pelanggaran di 18 halaman, pindai kontras tidak menemukan teks yang gagal, dan tidak ada halaman yang meluber pada 360 px' } },
+      { goal: { en: 'Testability', id: 'Kemampuan diuji' }, target: { en: 'Coverage of at least 70% and the three main flows tested end to end', id: 'Cakupan minimal 70% dan tiga alur utama diuji dari ujung ke ujung' }, response: { en: '507 API integration tests on a real database and broker, 236 domain, 31 simulator and 305 web tests; 85.7% line coverage of the backend; Playwright on the real stack', id: '507 tes integrasi API pada database dan broker nyata, 236 tes domain, 31 tes simulator, dan 305 tes web; cakupan baris backend 85,7%; Playwright pada stack nyata' } },
+      { goal: { en: 'Operability', id: 'Kemudahan operasi' }, target: { en: 'A reviewer can run the whole stack from one command', id: 'Peninjau dapat menjalankan seluruh stack dari satu perintah' }, response: { en: 'A start script (F5 in VS Code) for the dependencies, API, simulator and web, a deploy package with a preflight and a smoke test, and Prometheus and Grafana dashboards', id: 'Skrip start (F5 di VS Code) untuk dependensi, API, simulator, dan web, paket deploy dengan preflight dan smoke test, serta dasbor Prometheus dan Grafana' } },
+    ],
+    design: [
+      {
+        title: { en: 'Ingestion from devices', id: 'Ingestion dari perangkat' },
+        body: {
+          en: [
+            'MQTT was chosen over HTTP for devices (ADR-004): it is light, has a Last Will for offline detection and QoS, and lets the server push commands. The handler only validates and writes to a bounded queue; a separate worker inserts in batches (ADR-005), so a spike or a broken message does not stop anything, and no extra message broker is needed.',
+            'Each message is idempotent by device, sequence number and uptime, a restart of the device is detected, and the device keeps data while the network is down and sends it later. Times are stored in UTC and converted to the plant time zone only for shifts and display.',
+          ],
+          id: [
+            'MQTT dipilih ketimbang HTTP untuk perangkat (ADR-004): ringan, punya Last Will untuk deteksi offline dan QoS, dan memungkinkan server mendorong perintah. Penangan hanya memvalidasi dan menulis ke antrean terbatas; pekerja terpisah memasukkan per batch (ADR-005), sehingga lonjakan atau pesan rusak tidak menghentikan apa pun, dan tidak perlu message broker tambahan.',
+            'Setiap pesan idempoten menurut perangkat, nomor urut, dan uptime, restart perangkat terdeteksi, dan perangkat menyimpan data saat jaringan putus lalu mengirimnya kemudian. Waktu disimpan dalam UTC dan diubah ke zona waktu pabrik hanya untuk shift dan tampilan.',
+          ],
+        },
+      },
+      {
+        title: { en: 'OEE and downtime', id: 'OEE dan downtime' },
+        body: {
+          en: [
+            'One function, `ShiftOeeCalculator`, computes OEE for the dashboard, the endpoints and the reports, so the figures always agree. A line adds up the components instead of averaging the OEE of its machines, and a shift is finalised when it ends.',
+            'A critical alarm makes a machine show as Down without changing its OEE. Each Down period is one record with a reason that a person chooses, and a period without a reason after 15 minutes is flagged. MTBF is the period minus the Breakdown downtime, divided by the number of breakdowns.',
+          ],
+          id: [
+            'Satu fungsi, `ShiftOeeCalculator`, menghitung OEE untuk dasbor, endpoint, dan laporan, sehingga angkanya selalu sama. Lini menjumlahkan komponen, bukan merata-ratakan OEE mesinnya, dan shift difinalkan saat selesai.',
+            'Alarm kritis membuat mesin tampil sebagai Down tanpa mengubah OEE-nya. Setiap periode Down adalah satu catatan dengan alasan yang dipilih orang, dan periode tanpa alasan setelah 15 menit diberi penanda. MTBF adalah periode dikurangi waktu downtime Breakdown, dibagi jumlah breakdown.',
+          ],
+        },
+      },
+      {
+        title: { en: 'Alarms and tickets', id: 'Alarm dan tiket' },
+        body: {
+          en: [
+            'Alarms follow thresholds per machine with a hysteresis and a minimum duration so they do not flicker, and move from Active to Acknowledged to Resolved. Anomalies use statistics, not machine learning (ADR-006): the mean plus or minus three standard deviations of the last 7 days, which can be explained and needs no training data.',
+            'A technician can open a ticket from an alarm. The system only reads the machines and never controls them (ADR-007), because controlling production machines needs its own safety standards.',
+          ],
+          id: [
+            'Alarm mengikuti ambang per mesin dengan histeresis dan durasi minimum agar tidak berkedip, dan berpindah dari Active ke Acknowledged ke Resolved. Anomali memakai statistik, bukan machine learning (ADR-006): rata-rata ditambah atau dikurangi tiga simpangan baku dari 7 hari terakhir, yang bisa dijelaskan dan tidak butuh data latih.',
+            'Teknisi dapat membuat tiket dari alarm. Sistem hanya membaca mesin dan tidak pernah mengendalikannya (ADR-007), karena mengendalikan mesin produksi membutuhkan standar keselamatan tersendiri.',
+          ],
+        },
+      },
+      {
+        title: { en: 'AI as a suggestion', id: 'AI sebagai saran' },
+        body: {
+          en: [
+            'The assistant answers questions with read-only tools and drafts the likely cause of an alarm. It is always labelled as AI and a person edits and accepts or rejects it. The providers are Mock (the default, free), Ollama and Claude (ADR-008), with a usage limit and a budget.',
+            'Claude and Ollama were tested through the translation of the request only, with no real call, and the model names and the estimated prices in the configuration must be checked before a real key is used.',
+          ],
+          id: [
+            'Asisten menjawab pertanyaan dengan alat baca-saja dan membuat draf kemungkinan penyebab alarm. Ia selalu berlabel AI dan orang mengedit lalu menerima atau menolaknya. Penyedianya Mock (bawaan, gratis), Ollama, dan Claude (ADR-008), dengan batas pemakaian dan anggaran.',
+            'Claude dan Ollama diuji hanya lewat terjemahan permintaan, tanpa panggilan sungguhan, dan nama model serta harga taksiran di konfigurasi harus diperiksa sebelum memakai kunci asli.',
+          ],
+        },
+      },
+      {
+        title: { en: 'Security and authorization', id: 'Keamanan dan otorisasi' },
+        body: {
+          en: [
+            'People sign in through Keycloak (OIDC with PKCE). Authorization has two layers: a role policy on every endpoint, and a check in Application that the user may see the line. Except for Manager and Admin, a user sees only the lines assigned to them.',
+            'Devices do not use Keycloak. Each device has a broker account of its own, shown once, with an ACL that limits it to its own topics, and a rejected cross-topic publish was observed on the local broker. A TV screen uses a read-only display token with no sign-in.',
+          ],
+          id: [
+            'Orang masuk lewat Keycloak (OIDC dengan PKCE). Otorisasi punya dua lapisan: kebijakan peran di setiap endpoint, dan pemeriksaan di Application bahwa pengguna boleh melihat lini itu. Kecuali Manager dan Admin, pengguna hanya melihat lini yang ditugaskan kepadanya.',
+            'Perangkat tidak memakai Keycloak. Setiap perangkat punya akun broker sendiri, tampil sekali, dengan ACL yang membatasinya ke topiknya sendiri, dan penolakan publish lintas topik teramati di broker lokal. Layar TV memakai token tampilan read-only tanpa login.',
+          ],
+        },
+      },
+      {
+        title: { en: 'Real-time events and background jobs', id: 'Event real-time dan job latar' },
+        body: {
+          en: [
+            'SignalR pushes machine updates and alarms to the dashboard, which refreshes its cache from the events. Hangfire runs the shift reports, the retention of raw data (30 days, with per-minute summaries kept for a year) and the anomaly scan.',
+          ],
+          id: [
+            'SignalR mendorong pembaruan mesin dan alarm ke dasbor, yang menyegarkan cache-nya dari event itu. Hangfire menjalankan laporan shift, retensi data mentah (30 hari, dengan ringkasan per menit disimpan satu tahun), dan pemindaian anomali.',
+          ],
+        },
+      },
+      {
+        title: { en: 'Hardening and testing', id: 'Penguatan dan pengujian' },
+        body: {
+          en: [
+            'The numbers below come from the last runs of 17 December 2026: 507 API integration tests (a real PostgreSQL with TimescaleDB and a real broker through Testcontainers), 236 domain, 31 simulator and 305 web tests, and 85.7% line coverage of the backend. Playwright ran 90 tests on the real stack, and 28 of 28 on the WebKit engine.',
+            'Lighthouse on the landing page scored 86 to 99 for performance over 12 runs (median 96.5, and 10 of the 12 reached 90) and 100 for accessibility, best practices and SEO, on a local build; the two runs under 90 happened while the machine was very busy. The load test and the latency figures depend on that machine, because the simulator ran on the same one.',
+          ],
+          id: [
+            'Angka di bawah berasal dari eksekusi terakhir 17 Desember 2026: 507 tes integrasi API (PostgreSQL dengan TimescaleDB nyata dan broker nyata lewat Testcontainers), 236 tes domain, 31 tes simulator, dan 305 tes web, serta cakupan baris backend 85,7%. Playwright menjalankan 90 tes pada stack nyata, dan 28 dari 28 pada mesin WebKit.',
+            'Lighthouse pada halaman depan mendapat 86 sampai 99 untuk performa dalam 12 run (median 96,5, dan 10 dari 12 mencapai 90) serta 100 untuk aksesibilitas, best practices, dan SEO, pada build lokal; dua run di bawah 90 terjadi saat mesin sangat sibuk. Uji beban dan angka latensi bergantung pada mesin itu, karena simulator berjalan di mesin yang sama.',
+          ],
+        },
+      },
+      {
+        title: { en: 'Deployment', id: 'Deployment' },
+        body: {
+          en: [
+            'The deploy package is for one small VPS: Caddy with automatic HTTPS, Keycloak, an MQTT broker with TLS, the API and the web app, with a preflight script and a smoke test. It was validated with `docker compose config`, `caddy validate` and a build of the web image. The API and simulator images were not built (the office network blocked the NuGet certificate chain) and `compose up` was never run. No live demo is deployed yet.',
+          ],
+          id: [
+            'Paket deploy untuk satu VPS kecil: Caddy dengan HTTPS otomatis, Keycloak, broker MQTT dengan TLS, API, dan aplikasi web, dengan skrip preflight dan smoke test. Paket divalidasi dengan `docker compose config`, `caddy validate`, dan build image web. Image API dan simulator belum dibangun (jaringan kantor memblokir rantai sertifikat NuGet) dan `compose up` belum pernah dijalankan. Belum ada demo langsung yang di-deploy.',
+          ],
+        },
+      },
+      {
+        title: { en: 'Known limitations', id: 'Keterbatasan yang diketahui' },
+        body: {
+          en: [
+            'The project keeps a list of what is not proven yet. The ESP32 firmware sketch (with its reconnect backoff) was never compiled and was not tested in Wokwi or on a device, so the over-the-air update is proven on the server and web side only. There is no public Wokwi project, no real device and no live deploy.',
+            'Other gaps: the cloud MQTT broker ACL was not tested (only the local one), real Safari and iOS were not tested (only the WebKit engine), the AI providers were not called for real, and the report contents, email and R2 storage were only partly checked.',
+          ],
+          id: [
+            'Proyek menyimpan daftar hal yang belum terbukti. Sketsa firmware ESP32 (dengan backoff reconnect-nya) belum pernah dikompilasi dan belum diuji di Wokwi atau di perangkat, sehingga update lewat udara baru terbukti di sisi server dan web. Belum ada proyek Wokwi publik, perangkat nyata, atau deploy langsung.',
+            'Celah lain: ACL broker MQTT cloud belum diuji (hanya yang lokal), Safari asli dan iOS belum diuji (hanya mesin WebKit), penyedia AI belum dipanggil sungguhan, dan isi laporan, email, serta penyimpanan R2 baru sebagian diperiksa.',
+          ],
+        },
+      },
+    ],
+    dataModules: [],
+    decisions: [
+      { id: 'ADR-001', title: { en: 'No mediator', id: 'Tanpa mediator' }, summary: { en: 'Endpoints call Application use cases directly; no mediator library.', id: 'Endpoint memanggil use case Application secara langsung; tanpa library mediator.' } },
+      { id: 'ADR-002', title: { en: 'Minimal API', id: 'Minimal API' }, summary: { en: 'Endpoints are plain functions, one file per feature.', id: 'Endpoint berupa fungsi biasa, satu berkas per fitur.' } },
+      { id: 'ADR-003', title: { en: 'PostgreSQL with TimescaleDB for time series', id: 'PostgreSQL dengan TimescaleDB untuk time series' }, summary: { en: 'Hypertables, compression and continuous aggregates for about 8.6 million rows a day; SQL Server was rejected for the raw-data and aggregation load.', id: 'Hypertable, kompresi, dan continuous aggregate untuk sekitar 8,6 juta baris per hari; SQL Server ditolak karena beban data mentah dan agregasi.' } },
+      { id: 'ADR-004', title: { en: 'MQTT, not HTTP, for devices', id: 'MQTT, bukan HTTP, untuk perangkat' }, summary: { en: 'Light, with a Last Will, QoS and server-pushed commands.', id: 'Ringan, dengan Last Will, QoS, dan perintah yang didorong server.' } },
+      { id: 'ADR-005', title: { en: 'Ingestion through a Channel and batch inserts', id: 'Ingestion lewat Channel dan insert per batch' }, summary: { en: 'Absorbs spikes without losing data and without another message broker.', id: 'Menahan lonjakan tanpa kehilangan data dan tanpa message broker tambahan.' } },
+      { id: 'ADR-006', title: { en: 'Anomalies with statistics, not ML', id: 'Anomali dengan statistik, bukan ML' }, summary: { en: 'Explainable and needs no training data.', id: 'Bisa dijelaskan dan tanpa data latih.' } },
+      { id: 'ADR-007', title: { en: 'Read-only towards the machines', id: 'Hanya membaca mesin' }, summary: { en: 'No remote control, for safety.', id: 'Tanpa kendali jarak jauh, demi keselamatan.' } },
+      { id: 'ADR-008', title: { en: 'AI providers: Mock, Ollama, Claude', id: 'Penyedia AI: Mock, Ollama, Claude' }, summary: { en: 'Demo and tests cost nothing.', id: 'Demo dan tes tanpa biaya.' } },
+    ],
+    stackGroups: [
+      { group: { en: 'Backend', id: 'Backend' }, items: ['C#', '.NET 10', 'ASP.NET Core Minimal API', 'Clean Architecture', 'QuestPDF', 'ClosedXML', 'OpenTelemetry'] },
+      { group: { en: 'Frontend', id: 'Frontend' }, items: ['React 19', 'TypeScript', 'TanStack Query', 'Recharts', 'Tailwind CSS', 'lucide-react'] },
+      { group: { en: 'Data and files', id: 'Data dan berkas' }, items: ['PostgreSQL', 'TimescaleDB', 'Entity Framework Core 10', 'SeaweedFS (S3, local)', 'Cloudflare R2 (demo)'] },
+      { group: { en: 'Devices and messaging', id: 'Perangkat dan pesan' }, items: ['ESP32 (Arduino, Wokwi)', 'MQTT', 'Mosquitto', 'MQTTnet'] },
+      { group: { en: 'Identity, real time and jobs', id: 'Identitas, real time, dan job' }, items: ['Keycloak', 'OpenID Connect with PKCE', 'SignalR', 'Hangfire'] },
+      { group: { en: 'Observability', id: 'Observabilitas' }, items: ['Prometheus', 'Grafana'] },
+      { group: { en: 'Testing', id: 'Pengujian' }, items: ['xUnit', 'Testcontainers', 'Vitest', 'Playwright', 'axe-core', 'Lighthouse'] },
+      { group: { en: 'Delivery', id: 'Pengiriman' }, items: ['Docker', 'Docker Compose', 'Caddy', 'GitHub Actions'] },
+    ],
+    highlights: {
+      en: [
+        'From the machine to the dashboard in one flow: MQTT telemetry, live status, OEE, alarms, downtime, tickets and shift reports, with the same figures everywhere.',
+        'Ingestion that does not stop: validation, a bounded queue, batch inserts and an idempotent key, proven with 200 virtual machines at 100 messages per second (p95 243 ms) and no lost or duplicate data.',
+        'A median of 173 ms from an MQTT publish to the change in the browser, measured end to end.',
+        'Security by design: a broker account and an ACL per device, Keycloak for people, two layers of authorization and a read-only display token for TVs.',
+        'AI that only suggests: labelled as AI, read-only tools, and every answer accepted or rejected by a person; the default provider is a free mock.',
+        'Honest about what is not proven: a written list covers the firmware, the real deploy, the cloud broker ACL and the real AI providers.',
+      ],
+      id: [
+        'Dari mesin ke dasbor dalam satu alur: telemetry MQTT, status langsung, OEE, alarm, downtime, tiket, dan laporan shift, dengan angka yang sama di mana-mana.',
+        'Ingestion yang tidak berhenti: validasi, antrean terbatas, insert per batch, dan kunci idempoten, dibuktikan dengan 200 mesin virtual pada 100 pesan per detik (p95 243 ms) tanpa data hilang atau ganda.',
+        'Median 173 ms dari publish MQTT sampai berubah di browser, diukur dari ujung ke ujung.',
+        'Keamanan sejak desain: akun broker dan ACL per perangkat, Keycloak untuk orang, dua lapisan otorisasi, dan token tampilan read-only untuk TV.',
+        'AI yang hanya menyarankan: berlabel AI, alat baca-saja, dan setiap jawaban diterima atau ditolak orang; penyedia bawaannya mock gratis.',
+        'Jujur tentang yang belum terbukti: daftar tertulis mencakup firmware, deploy sungguhan, ACL broker cloud, dan penyedia AI sungguhan.',
+      ],
+    },
+    docs: [],
+    phases: [
+      { n: 1, scope: { en: 'Foundation: solution, Docker Compose, CI, authentication, demo seed', id: 'Fondasi: solusi, Docker Compose, CI, autentikasi, seed demo' }, done: true },
+      { n: 2, scope: { en: 'Ingestion and simulator: MQTT with TLS and ACL, master data, 12 virtual machines', id: 'Ingestion dan simulator: MQTT dengan TLS dan ACL, data master, 12 mesin virtual' }, done: true },
+      { n: 3, scope: { en: 'Realtime dashboard: live status, andon screen, history charts', id: 'Dasbor realtime: status langsung, layar andon, grafik riwayat' }, done: true },
+      { n: 4, scope: { en: 'OEE and downtime: OEE, downtime with reasons, shift reports', id: 'OEE dan downtime: OEE, downtime beserta alasan, laporan shift' }, done: true },
+      { n: 5, scope: { en: 'Alarms and maintenance: alarm rules, anomalies, tickets, audit log and email', id: 'Alarm dan perawatan: aturan alarm, anomali, tiket, audit log, dan email' }, done: true },
+      { n: 6, scope: { en: 'Hardware and Wokwi: firmware, cloud broker, over-the-air update', id: 'Perangkat keras dan Wokwi: firmware, broker cloud, update lewat udara' }, done: true, note: { en: 'The OTA flow is proven on the server and web side; the firmware sketch was never compiled and no device was used.', id: 'Alur OTA terbukti di sisi server dan web; sketsa firmware belum pernah dikompilasi dan belum ada perangkat yang dipakai.' } },
+      { n: 7, scope: { en: 'AI and scale: assistant, root-cause drafts, load test of 200 machines, Grafana', id: 'AI dan skala: asisten, draf penyebab, uji beban 200 mesin, Grafana' }, done: true },
+      { n: 8, scope: { en: 'Portfolio release: deploy package, screenshots per role, documentation', id: 'Rilis portofolio: paket deploy, tangkapan layar per peran, dokumentasi' }, done: true, note: { en: 'Screenshots and documentation are done; the live deploy is not.', id: 'Tangkapan layar dan dokumentasi selesai; deploy langsung belum.' } },
+    ],
+    gallery: [
+      { kind: 'shot', file: 'screenshots/floor.png', width: 1280, height: 1705, caption: { en: `Factory floor: a card per machine with status as icon and text, OEE and live values. Demo by ${DEMO_BY}`, id: `Lantai produksi: kartu per mesin dengan status berupa ikon dan teks, OEE, dan nilai langsung. Demo oleh ${DEMO_BY}` } },
+      { kind: 'shot', file: 'screenshots/history.png', width: 1280, height: 1493, caption: { en: `Machine history: temperature, vibration, output, alarm limits and downtime periods. Demo by ${DEMO_BY}`, id: `Riwayat mesin: suhu, getaran, produksi, batas alarm, dan periode downtime. Demo oleh ${DEMO_BY}` } },
+      { kind: 'shot', file: 'screenshots/alarms.png', width: 1280, height: 720, caption: { en: `Alarms: acknowledge, open a ticket or draft an analysis. Demo by ${DEMO_BY}`, id: `Alarm: acknowledge, buat tiket, atau draf analisis. Demo oleh ${DEMO_BY}` } },
+      { kind: 'shot', file: 'screenshots/root-cause-draft.png', width: 1280, height: 720, caption: { en: `Root-cause draft: marked as an AI suggestion and edited by a person before it is accepted. Demo by ${DEMO_BY}`, id: `Draf penyebab: ditandai sebagai saran AI dan diedit orang sebelum diterima. Demo oleh ${DEMO_BY}` } },
+      { kind: 'shot', file: 'screenshots/tickets.png', width: 1280, height: 826, caption: { en: `Maintenance tickets with MTTR and MTBF. Demo by ${DEMO_BY}`, id: `Tiket perawatan dengan MTTR dan MTBF. Demo oleh ${DEMO_BY}` } },
+      { kind: 'shot', file: 'screenshots/downtime.png', width: 1280, height: 887, caption: { en: `Downtime: reasons and a Pareto chart. Demo by ${DEMO_BY}`, id: `Downtime: alasan dan grafik Pareto. Demo oleh ${DEMO_BY}` } },
+      { kind: 'shot', file: 'screenshots/reports.png', width: 1280, height: 1799, caption: { en: `Shift reports as PDF and Excel, with the same figures as the dashboard. Demo by ${DEMO_BY}`, id: `Laporan shift dalam PDF dan Excel, dengan angka yang sama seperti dasbor. Demo oleh ${DEMO_BY}` } },
+      { kind: 'shot', file: 'screenshots/assistant.png', width: 1280, height: 1031, caption: { en: `Assistant: answers with the source figures and links. Demo by ${DEMO_BY}`, id: `Asisten: jawaban dengan angka sumber dan tautan. Demo oleh ${DEMO_BY}` } },
+      { kind: 'shot', file: 'screenshots/andon-tv.png', width: 1920, height: 1080, caption: { en: `Andon TV: a big screen per line through a display token, with no sign-in. Demo by ${DEMO_BY}`, id: `Andon TV: layar besar per lini lewat token tampilan, tanpa login. Demo oleh ${DEMO_BY}` } },
+      { kind: 'shot', file: 'screenshots/devices.png', width: 1280, height: 1403, caption: { en: `Devices: connection status as text and staged firmware rollout. Demo by ${DEMO_BY}`, id: `Perangkat: status koneksi sebagai teks dan rollout firmware bertahap. Demo oleh ${DEMO_BY}` } },
+      { kind: 'shot', file: 'screenshots/floor-mobile.png', width: 390, height: 844, caption: { en: `The factory floor on a phone (390 px). Demo by ${DEMO_BY}`, id: `Lantai produksi di ponsel (390 px). Demo oleh ${DEMO_BY}` } },
     ],
     links: [],
   },

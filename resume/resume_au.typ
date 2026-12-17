@@ -100,10 +100,11 @@
 
 == Personal Projects
 
-- *SchoMans, School Management System (2026):* system architect, system designer and author (assisted by Claude) of a 6-role school platform: real-time QR attendance (SignalR), grading, admissions, approval workflows, PDF report cards and AI features with human review (.NET 10, Clean Architecture, SQL Server, Keycloak, React 19). Unit, integration and Playwright tests; demo at #link("https://ridhwanhabib18.github.io/work/schomans/")[ridhwanhabib18.github.io/work/schomans]
-- *Coffee Roasto, Coffee Roaster Monitoring and Control (2026):* author of the Windows app and Arduino firmware of my undergraduate thesis system, rewritten on .NET 10: automatic roasting with a PID controller that follows an Excel profile (WPF, ScottPlot, Arduino C++). 32 unit tests and a firmware simulation; demo at #link("https://ridhwanhabib18.github.io/work/coffee-roasto/")[ridhwanhabib18.github.io/work/coffee-roasto]
-- *LineWise, Manufacturing Operations and Quality Management System (2026):* architect and author (assisted by Claude) of a 7-role plant quality platform with two-step approvals, KPI dashboards and an audit trail (Angular, .NET 10, PostgreSQL, Keycloak); demo at #link("https://ridhwanhabib18.github.io/work/linewise/")[ridhwanhabib18.github.io/work/linewise]
-- *OrderMans, Order Management System for Cafés (2026):* architect and author (assisted by Claude) of a 5-role order platform with an offline-first POS, kitchen display and QRIS (.NET 10, PostgreSQL, Keycloak, React 19 PWA); docs at #link("https://ridhwanhabib18.github.io/work/ordermans/")[ridhwanhabib18.github.io/work/ordermans]
+- *SchoMans, School Management System (2026):* architect and author (assisted by Claude) of a 6-role school platform: real-time QR attendance (SignalR), grading, admissions, approval workflows, PDF report cards and AI features with human review (.NET 10, Clean Architecture, SQL Server, Keycloak, React 19). Unit, integration and Playwright tests; demo at #link("https://ridhwanhabib18.github.io/work/schomans/")[github.io/work/schomans]
+- *Coffee Roasto, Coffee Roaster Monitoring and Control (2026):* author of the Windows app and Arduino firmware of my undergraduate thesis system, rewritten on .NET 10: automatic roasting with a PID controller that follows an Excel profile (WPF, ScottPlot, Arduino C++). 32 unit tests; demo at #link("https://ridhwanhabib18.github.io/work/coffee-roasto/")[github.io/work/coffee-roasto]
+- *LineWise, Manufacturing Operations and Quality Management System (2026):* architect and author (assisted by Claude) of a 7-role plant quality platform with two-step approvals, KPI dashboards and an audit trail (Angular, .NET 10, PostgreSQL, Keycloak); demo at #link("https://ridhwanhabib18.github.io/work/linewise/")[github.io/work/linewise]
+- *OrderMans, Order Management for Cafés (2026):* architect and author (assisted by Claude) of a 5-role order platform with an offline-first POS and QRIS (.NET 10, PostgreSQL, React 19); docs at #link("https://ridhwanhabib18.github.io/work/ordermans/")[github.io/work/ordermans]
+- *FactoMans, Machine Monitoring (2026):* architect and author (assisted by Claude) of an IoT platform: MQTT ingestion, live OEE, alarms and shift reports (.NET 10, TimescaleDB, React 19); docs at #link("https://ridhwanhabib18.github.io/work/factomans/")[github.io/work/factomans]
 
 == Education
 
@@ -111,20 +112,19 @@
   institution: "Universitas Gadjah Mada",
   location: "Yogyakarta, Indonesia",
   dates: dates-helper(start-date: "Aug 2018", end-date: "Oct 2022"),
-  degree: "Bachelor of Engineering (S.T.) in Electrical Engineering"
+  degree: "Bachelor of Engineering (S.T.) in Electrical Engineering, GPA 3.47 / 4.00"
 )
-- GPA: 3.47 / 4.00
 - Undergraduate Thesis: *Temperature Regulation System for Robusta Coffee Roaster using PID Control with Motorized Ball Valve*, built with a .NET desktop app
 
 == Technical Skills
 
-- *Programming Languages & Backend:* C\#, Python, ASP.NET Core (MVC, Web API, Minimal API), ASP.NET MVC 5, .NET Framework, .NET 10, Entity Framework Core, Dapper, T-SQL, SQL Server, PostgreSQL, Npgsql, FluentValidation, OpenAPI, QuestPDF, ClosedXML, PdfPig, MailKit, Serilog, Seq
+- *Programming Languages & Backend:* C\#, Python, ASP.NET Core (MVC, Web API, Minimal API), ASP.NET MVC 5, .NET Framework, .NET 10, Entity Framework Core, Dapper, T-SQL, SQL Server, PostgreSQL, TimescaleDB, Npgsql, FluentValidation, OpenAPI, QuestPDF, ClosedXML, PdfPig, MailKit, MQTT, MQTTnet, Mosquitto, Serilog, Seq
 - *Web Development:* React, Angular, Angular Material, RxJS, TypeScript, JavaScript, Vite, React Router, TanStack Query, Zustand, Tailwind CSS, shadcn/ui, Recharts, PWA, Dexie (IndexedDB), react-i18next, oidc-client-ts, Axios, orval, Razor, HTML, CSS, Bootstrap, jQuery, AJAX
 - *Cloud & Integration:* AWS (S3, EC2, RDS, ECS, Lambda, Bedrock, Textract), Keycloak (OIDC/JWT, PKCE), MinIO, SeaweedFS, Cloudflare R2, Midtrans, SignalR, Quartz.NET, Hangfire, Claude API, Ollama
 - *Architecture & Delivery:* System design, N-layered Architecture, Clean Architecture, Vertical Slice Architecture, REST APIs, SDLC, Agile, Waterfall, Requirements Gathering, Business Case and ROI, PRDs, ADRs, UAT
-- *DevOps & Testing:* Git, GitHub Actions (CI/CD), GitVersion, IIS, Docker, Docker Compose, Caddy, Linux, xUnit, Testcontainers, Vitest, Playwright, integration testing, code review
+- *DevOps & Testing:* Git, GitHub Actions (CI/CD), GitVersion, IIS, Docker, Docker Compose, Caddy, Linux, OpenTelemetry, Prometheus, Grafana, xUnit, Testcontainers, Vitest, Playwright, integration testing, code review
 - *Desktop & Reporting:* WinForms, ClickOnce, WPF (MVVM, WPF-UI, CommunityToolkit.Mvvm), ScottPlot, ExcelDataReader, Telerik Reporting, SQL Server Reporting Services, Robotic Process Automation (RPA)
-- *Additional Technical Skills:* Vue.js, PHP, Laravel, Arduino, C/C++, embedded firmware, PID control, PCB design, STM32, OpenCV, ROS, serial communication (USB, RS-232, RS-485), MAX6675
+- *Additional Technical Skills:* Vue.js, PHP, Laravel, Arduino, ESP32, C/C++, embedded firmware, PID control, PCB design, STM32, OpenCV, ROS, serial communication (USB, RS-232, RS-485), MAX6675
 
 == Certifications
 

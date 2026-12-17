@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react';
+import { useId, type CSSProperties } from 'react';
 import { Link } from '@/components/TransitionLink';
 import { ArrowRight, ExternalLink } from 'lucide-react';
 import { useI18n } from '@/i18n';
@@ -152,17 +152,34 @@ export function ProjectCard({ p }: { p: Project }) {
   );
 }
 
-const COL_W = 230;
-const ROW_H = 84;
-const BOX_W = 196;
-const BOX_H = 44;
+const COL_W = 268;
+const ROW_H = 92;
+const BOX_W = 200;
+const BOX_H = 54;
 
-const nodeKind = {
-  client: 'fill-primary/10 stroke-primary',
-  data: 'fill-success/10 stroke-success',
-  external: 'fill-warning/10 stroke-warning',
-  service: 'fill-secondary stroke-border',
+/**
+ * Colours of the architecture diagrams follow the design system of the Cocoon AI diagram skill: a dark slate panel with a faint grid, one colour per kind
+ * of component (client = frontend cyan, service = backend emerald, data = database violet, external = cloud amber), a monospace font, and rose for sign-in flows.
+ * The panel stays dark in the light theme, like a figure in a technical document.
+ */
+const nodeStyle = {
+  client: { fill: 'rgba(8, 51, 68, 0.4)', stroke: '#22d3ee' },
+  service: { fill: 'rgba(6, 78, 59, 0.4)', stroke: '#34d399' },
+  data: { fill: 'rgba(76, 29, 149, 0.4)', stroke: '#a78bfa' },
+  external: { fill: 'rgba(120, 53, 15, 0.3)', stroke: '#fbbf24' },
 } as const;
+
+const AUTH_EDGE = /sign-in|login|oidc|auth|token|cookie/i;
+
+/** "api: ASP.NET Core" and "Mosquitto (MQTT, TLS)" become a name and a smaller sublabel. */
+const splitLabel = (label: string): [string, string | undefined] => {
+  const colon = label.indexOf(': ');
+  if (colon > 0) return [label.slice(0, colon), label.slice(colon + 2)];
+  const paren = label.indexOf(' (');
+  if (paren > 0 && label.endsWith(')')) return [label.slice(0, paren), label.slice(paren + 2, -1)];
+  return [label, undefined];
+};
+const clip = (text: string, max: number) => (text.length > max ? `${text.slice(0, max - 1)}…` : text);
 
 const chipKind = {
   client: 'border-primary/60 bg-primary/10',
@@ -196,8 +213,9 @@ function DiagramList({ def, title }: { def: DiagramDef; title: string }) {
   );
 }
 
-/** Themable, generic architecture diagram drawn from data. */
+/** Architecture diagram drawn from data, in the Cocoon AI diagram style. */
 export function Diagram({ def, title }: { def: DiagramDef; title: string }) {
+  const gridId = `grid-${useId().replace(/:/g, '')}`;
   const maxCol = Math.max(...def.nodes.map((n) => n.col));
   const maxRow = Math.max(...def.nodes.map((n) => n.row));
   const width = (maxCol + 1) * COL_W;
@@ -209,61 +227,77 @@ export function Diagram({ def, title }: { def: DiagramDef; title: string }) {
   return (
     <>
       <DiagramList def={def} title={title} />
-      <figure className="diagram-figure hidden overflow-x-auto rounded-xl border bg-card p-4 sm:block">
-      <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={title} width="100%" className="h-auto min-w-[34rem]">
-        {def.edges.map((e, i) => {
-          const a = pos(e.from);
-          const b = pos(e.to);
-          const ax = a.x + BOX_W / 2;
-          const ay = a.y + BOX_H / 2;
-          const bx = b.x + BOX_W / 2;
-          const by = b.y + BOX_H / 2;
-          const dx = bx - ax;
-          const dy = by - ay;
-          const horizontal = Math.abs(dx) >= Math.abs(dy);
-          const sx = horizontal ? ax + Math.sign(dx) * (BOX_W / 2) : ax;
-          const sy = horizontal ? ay : ay + Math.sign(dy) * (BOX_H / 2);
-          const ex = horizontal ? bx - Math.sign(dx) * (BOX_W / 2) : bx;
-          const ey = horizontal ? by : by - Math.sign(dy) * (BOX_H / 2);
-          // arrow head as a plain triangle (not an SVG marker) so it can appear after its line has been drawn
-          const len = Math.hypot(ex - sx, ey - sy) || 1;
-          const ux = (ex - sx) / len;
-          const uy = (ey - sy) / len;
-          const tip = `${ex},${ey} ${ex - ux * 9 - uy * 4.5},${ey - uy * 9 + ux * 4.5} ${ex - ux * 9 + uy * 4.5},${ey - uy * 9 - ux * 4.5}`;
-          // each connection is drawn in turn as the figure scrolls into view (see .diagram-edge in globals.css)
-          const start = (i * 30) / def.edges.length;
-          const edgeTiming = { '--s': `${start}%`, '--e': `${start + 15}%` } as CSSProperties;
-          return (
-            <g key={i} className="diagram-edge" style={edgeTiming}>
-              <line x1={sx} y1={sy} x2={ex} y2={ey} pathLength={1} className="stroke-muted-foreground/70" strokeWidth="1.5" />
-              <polygon points={tip} className="diagram-tip fill-muted-foreground/70" />
-              {e.label && (
-                <text x={(sx + ex) / 2} y={(sy + ey) / 2 - 5} textAnchor="middle" className="fill-muted-foreground stroke-card font-mono text-[10px] [paint-order:stroke]" strokeWidth="5" strokeLinejoin="round">
-                  {e.label}
+      <figure className="diagram-figure hidden overflow-x-auto rounded-xl border border-slate-800 bg-[#020617] p-3 sm:block">
+        <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={title} width="100%" className="h-auto min-w-[34rem] font-mono">
+          <defs>
+            <pattern id={gridId} width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" strokeWidth="0.5" />
+            </pattern>
+          </defs>
+          <rect width={width} height={height} fill="#020617" />
+          <rect width={width} height={height} fill={`url(#${gridId})`} />
+          {def.nodes.map((n) => {
+            const p = pos(n.id);
+            const st = nodeStyle[n.kind ?? 'service'];
+            const [name, sub] = splitLabel(n.label);
+            const cx = p.x + BOX_W / 2;
+            return (
+              <g key={n.id} className="diagram-node">
+                <rect x={p.x} y={p.y} width={BOX_W} height={BOX_H} rx="6" fill="#0f172a" />
+                <rect x={p.x} y={p.y} width={BOX_W} height={BOX_H} rx="6" fill={st.fill} stroke={st.stroke} strokeWidth="1.5" />
+                <text x={cx} y={sub ? p.y + 23 : p.y + BOX_H / 2 + 4} textAnchor="middle" fill="#ffffff" fontSize="12" fontWeight="600">
+                  {clip(name, 26)}
                 </text>
-              )}
-            </g>
-          );
-        })}
-        {def.nodes.map((n) => {
-          const p = pos(n.id);
-          return (
-            <g key={n.id} className="diagram-node">
-              <rect x={p.x} y={p.y} width={BOX_W} height={BOX_H} rx="8" strokeWidth="1.5" className={nodeKind[n.kind ?? 'service']} />
-              <text x={p.x + BOX_W / 2} y={p.y + BOX_H / 2 + 4} textAnchor="middle" className="fill-foreground text-xs font-semibold">
-                {n.label.length > 30 ? `${n.label.slice(0, 29)}…` : n.label}
-              </text>
-              <title>{n.label}</title>
-            </g>
-          );
-        })}
-      </svg>
+                {sub && (
+                  <text x={cx} y={p.y + 40} textAnchor="middle" fill="#94a3b8" fontSize="9">
+                    {clip(sub, 34)}
+                  </text>
+                )}
+                <title>{n.label}</title>
+              </g>
+            );
+          })}
+          {def.edges.map((e, i) => {
+            const a = pos(e.from);
+            const b = pos(e.to);
+            const ax = a.x + BOX_W / 2;
+            const ay = a.y + BOX_H / 2;
+            const bx = b.x + BOX_W / 2;
+            const by = b.y + BOX_H / 2;
+            const dx = bx - ax;
+            const dy = by - ay;
+            const horizontal = Math.abs(dx) >= Math.abs(dy);
+            const sx = horizontal ? ax + Math.sign(dx) * (BOX_W / 2) : ax;
+            const sy = horizontal ? ay : ay + Math.sign(dy) * (BOX_H / 2);
+            const ex = horizontal ? bx - Math.sign(dx) * (BOX_W / 2) : bx;
+            const ey = horizontal ? by : by - Math.sign(dy) * (BOX_H / 2);
+            // arrow head as a plain triangle (not an SVG marker) so it can appear after its line has been drawn
+            const len = Math.hypot(ex - sx, ey - sy) || 1;
+            const ux = (ex - sx) / len;
+            const uy = (ey - sy) / len;
+            const tip = `${ex},${ey} ${ex - ux * 9 - uy * 4.5},${ey - uy * 9 + ux * 4.5} ${ex - ux * 9 + uy * 4.5},${ey - uy * 9 - ux * 4.5}`;
+            const colour = e.label && AUTH_EDGE.test(e.label) ? '#fb7185' : '#64748b';
+            // each connection is drawn in turn as the figure scrolls into view (see .diagram-edge in globals.css)
+            const start = (i * 30) / def.edges.length;
+            const edgeTiming = { '--s': `${start}%`, '--e': `${start + 15}%` } as CSSProperties;
+            return (
+              <g key={i} className="diagram-edge" style={edgeTiming}>
+                <line x1={sx} y1={sy} x2={ex} y2={ey} pathLength={1} stroke={colour} strokeWidth="1.5" />
+                <polygon points={tip} className="diagram-tip" fill={colour} />
+                {e.label && (
+                  <text x={(sx + ex) / 2} y={(sy + ey) / 2 - 5} textAnchor="middle" fill="#94a3b8" stroke="#020617" strokeWidth="5" strokeLinejoin="round" paintOrder="stroke" fontSize="9">
+                    {e.label}
+                  </text>
+                )}
+              </g>
+            );
+          })}
+        </svg>
       </figure>
     </>
   );
 }
 
-/** A personal project on the Projects page: a summary that opens the project's own page, like a professional case study. */
 export function PersonalProjectCard({ p }: { p: PersonalProject }) {
   const { t, l, path } = useI18n();
   return (

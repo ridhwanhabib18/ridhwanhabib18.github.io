@@ -99,10 +99,11 @@
 
 == Personal Projects
 
-- *SchoMans, School Management System (2026):* architect and author (assisted by Claude) of a 6-role school platform: real-time QR attendance (SignalR), grading, admissions, approvals, PDF report cards and AI with human review (.NET 10, SQL Server, Keycloak, React 19); tests; demo at #link("https://ridhwanhabib18.github.io/work/schomans/")[ridhwanhabib18.github.io/work/schomans]
-- *Coffee Roasto, Coffee Roaster Monitoring and Control (2026):* author of the Windows app and Arduino firmware of my thesis system, rewritten on .NET 10: automatic coffee roasting with a PID controller that follows an Excel profile (WPF, Arduino); 32 unit tests; demo at #link("https://ridhwanhabib18.github.io/work/coffee-roasto/")[ridhwanhabib18.github.io/work/coffee-roasto]
-- *LineWise, Operations and Quality Management (2026):* architect and author (assisted by Claude) of a 7-role plant platform (Angular, .NET 10, PostgreSQL); demo at #link("https://ridhwanhabib18.github.io/work/linewise/")[ridhwanhabib18.github.io/work/linewise]
-- *OrderMans, Order Management for Cafés (2026):* architect and author (assisted by Claude) of an order platform with offline-first POS (.NET 10, PostgreSQL, React); docs at #link("https://ridhwanhabib18.github.io/work/ordermans/")[ridhwanhabib18.github.io/work/ordermans]
+- *SchoMans, School Management System (2026):* architect and author (assisted by Claude) of a 6-role school platform: QR attendance, grading, report cards and AI with human review (.NET 10, SQL Server, React 19); demo at #link("https://ridhwanhabib18.github.io/work/schomans/")[github.io/work/schomans]
+- *Coffee Roasto, Coffee Roaster Monitoring and Control (2026):* author of the Windows app and Arduino firmware of my thesis system, rewritten on .NET 10: PID roasting (WPF, Arduino); 32 tests; demo at #link("https://ridhwanhabib18.github.io/work/coffee-roasto/")[github.io/work/coffee-roasto]
+- *LineWise, Operations and Quality Management (2026):* architect and author (assisted by Claude) of a 7-role plant platform (Angular, .NET 10, PostgreSQL); demo at #link("https://ridhwanhabib18.github.io/work/linewise/")[github.io/work/linewise]
+- *OrderMans, Order Management for Cafés (2026):* architect and author (assisted by Claude) of an order platform with offline-first POS (.NET 10, PostgreSQL, React); docs at #link("https://ridhwanhabib18.github.io/work/ordermans/")[github.io/work/ordermans]
+- *FactoMans, Machine Monitoring (2026):* architect and author (assisted by Claude) of an IoT platform with MQTT, OEE and alarms (.NET 10, TimescaleDB); docs at #link("https://ridhwanhabib18.github.io/work/factomans/")[github.io/work/factomans]
 
 == Education
 
@@ -110,20 +111,19 @@
   institution: "Universitas Gadjah Mada",
   location: "Yogyakarta, Indonesia",
   dates: dates-helper(start-date: "Aug 2018", end-date: "Oct 2022"),
-  degree: "Bachelor of Engineering (S.T.) in Electrical Engineering"
+  degree: "Bachelor of Engineering (S.T.) in Electrical Engineering, GPA 3.47 / 4.00"
 )
-- GPA: 3.47 / 4.00
 - Undergraduate Thesis: *Temperature Regulation System for Robusta Coffee Roaster using PID Control with Motorized Ball Valve*, built with a .NET desktop app
 
 == Technical Skills
 
-- *Programming Languages & Backend:* C\#, Python, ASP.NET Core (MVC, Web API, Minimal API), ASP.NET MVC 5, .NET Framework, .NET 10, Entity Framework Core, Dapper, T-SQL, SQL Server, PostgreSQL, Npgsql, FluentValidation, OpenAPI, QuestPDF, ClosedXML, PdfPig, MailKit, Serilog, Seq
+- *Programming Languages & Backend:* C\#, Python, ASP.NET Core (MVC, Web API, Minimal API), ASP.NET MVC 5, .NET Framework, .NET 10, Entity Framework Core, Dapper, T-SQL, SQL Server, PostgreSQL, TimescaleDB, Npgsql, FluentValidation, OpenAPI, QuestPDF, ClosedXML, PdfPig, MailKit, MQTT, MQTTnet, Mosquitto, Serilog, Seq
 - *Frontend Development:* React, Angular, Angular Material, RxJS, TypeScript, JavaScript, Vite, React Router, TanStack Query, Zustand, Tailwind CSS, shadcn/ui, Recharts, PWA, Dexie (IndexedDB), react-i18next, oidc-client-ts, Axios, orval, Razor, HTML, CSS, Bootstrap, jQuery, AJAX
 - *Cloud Platforms & Integration:* AWS (S3, EC2, RDS, ECS, Lambda, Bedrock, Textract), Keycloak (OIDC/JWT, PKCE), MinIO, SeaweedFS, Cloudflare R2, Midtrans, SignalR, Quartz.NET, Hangfire, Claude API, Ollama
 - *Software Architecture & Delivery:* System design, N-layered Architecture, Clean Architecture, Vertical Slice Architecture, REST APIs, SDLC, Agile, Waterfall, Requirements Gathering, Business Case and ROI, PRDs, ADRs, UAT
-- *DevOps & Quality Assurance:* Git, GitHub Actions (CI/CD), GitVersion, IIS, Docker, Docker Compose, Caddy, Linux, xUnit, Testcontainers, Vitest, Playwright, integration testing, code review
+- *DevOps & Quality Assurance:* Git, GitHub Actions (CI/CD), GitVersion, IIS, Docker, Docker Compose, Caddy, Linux, OpenTelemetry, Prometheus, Grafana, xUnit, Testcontainers, Vitest, Playwright, integration testing, code review
 - *Desktop Applications & Reporting:* WinForms, ClickOnce, WPF (MVVM, WPF-UI, CommunityToolkit.Mvvm), ScottPlot, ExcelDataReader, Telerik Reporting, SQL Server Reporting Services, Robotic Process Automation (RPA)
-- *Additional Skills:* Vue.js, PHP, Laravel, Arduino, C/C++, embedded firmware, PID control, PCB design, STM32, OpenCV, ROS, serial communication (USB, RS-232, RS-485), MAX6675
+- *Additional Skills:* Vue.js, PHP, Laravel, Arduino, ESP32, C/C++, embedded firmware, PID control, PCB design, STM32, OpenCV, ROS, serial communication (USB, RS-232, RS-485), MAX6675
 
 == Certifications
 

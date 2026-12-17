@@ -75,9 +75,9 @@ describe('personal projects', () => {
       expect(p.docs, `${p.slug} docs`).toEqual([]);
       for (const d of p.decisions) expect(d.href, `${p.slug} ${d.id}`).toBeUndefined();
     }
-    for (const route of ['/work/schomans', '/work/coffee-roasto', '/work/linewise', '/id/work/linewise', '/work/ordermans', '/id/work/ordermans']) {
+    for (const route of ['/work/schomans', '/work/coffee-roasto', '/work/linewise', '/id/work/linewise', '/work/ordermans', '/id/work/ordermans', '/work/factomans', '/id/work/factomans']) {
       const { html } = render(route);
-      expect(html, route).not.toMatch(/github\.com\/ridhwanhabib18\/(schomans|capstone-coffee-roasto|LineWise|ordermans)/i);
+      expect(html, route).not.toMatch(/github\.com\/ridhwanhabib18\/(schomans|capstone-coffee-roasto|LineWise|ordermans|factomans)/i);
       expect(html, route).toMatch(/available on request|tersedia atas permintaan/);
     }
   });
@@ -193,6 +193,31 @@ describe('personal projects', () => {
       expect(html, route).toContain('projects/ordermans/flows/dine-in-payment.gif');
       expect((html.match(/<img [^>]*alt=""/g) ?? []).length, `${route} images without a description`).toBe(0);
       expect(html, route).not.toMatch(/Demo123|owner@demo|111111/);
+    }
+  });
+
+  it('show the FactoMans page in both languages, honest about what is not proven and credited to the owner', () => {
+    expect(routes).toContain('/work/factomans');
+    expect(routes).toContain('/id/work/factomans');
+    const p = personalProjects.find((x) => x.slug === 'factomans')!;
+    expect(p.state).toBe('done');
+    const items = flat(p);
+    expect(new Set(items).size, 'a technology is listed twice').toBe(items.length);
+    for (const tech of ['.NET 10', 'TimescaleDB', 'MQTT', 'Mosquitto', 'Keycloak', 'SignalR', 'React 19', 'Playwright', 'Testcontainers']) expect(items, tech).toContain(tech);
+    for (const g of p.gallery) {
+      expect(g.caption.en, g.file).toContain('Muhammad Ridhwan Habib Abdillah');
+      expect(g.caption.id, g.file).toContain('Muhammad Ridhwan Habib Abdillah');
+    }
+    for (const [route, expected] of [
+      ['/work/factomans', ['Done', 'Overview', 'Features', 'FM-03', 'Key decisions (ADRs)', 'ADR-004', 'Tech stack', 'Mosquitto', 'never been compiled', 'Demo by Muhammad Ridhwan Habib Abdillah']],
+      ['/id/work/factomans', ['Selesai', 'Ringkasan', 'Fitur', 'FM-03', 'belum pernah dikompilasi', 'Demo oleh Muhammad Ridhwan Habib Abdillah']],
+    ] as [string, string[]][]) {
+      const { html, head } = render(route);
+      for (const text of expected) expect(html, `${route}: ${text}`).toContain(text);
+      expect(head?.title, route).toContain('FactoMans');
+      expect(html, route).toContain('projects/factomans/screenshots/floor.png');
+      expect((html.match(/<img [^>]*alt=""/g) ?? []).length, `${route} images without a description`).toBe(0);
+      expect(html, route).not.toMatch(/-demo<|manager-demo|Demo123/);
     }
   });
 
